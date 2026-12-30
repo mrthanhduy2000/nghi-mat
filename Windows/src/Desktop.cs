@@ -324,6 +324,7 @@ class Desktop : IDisposable
         bool small = e.Options.Placement != ReminderPlacement.Center;
         if (small && (greeting || e.Panel && !e.Folded))
         {
+            if (strip != null && strip.IsGreeting != greeting) strip.Hide();
             if (strip == null)
             {
                 strip = new(e, Run);
@@ -429,10 +430,11 @@ class Desktop : IDisposable
     {
         using var process = Process.GetCurrentProcess();
         const double mib = 1024 * 1024;
+        Sheet? reminder = (Sheet?)strip ?? rest;
         return e.Diagnostics()
             + $"\r\nNghỉ Mắt 6.2.0 · {e.Options.Theme} · Ẩn số khi nghỉ: {e.Options.Quiet} · Nhắc chớp mắt: {e.Options.Blink}"
             + $"\r\nChuông: {e.Options.Sound} · {Chime.Title(e.Options.Tone)} {e.Options.Level}% · Độ sáng: {Backlight.Percent?.ToString() ?? "?"}% · Tự chạy: {Program.StartupEnabled}\r\n{e.LastLidSignal} · Đăng ký cảm biến: {power.Registered} · Chờ màn hình: {e.AwaitDisplay}"
-            + $"\r\nCửa sổ nghỉ: {rest?.IsVisible == true || strip?.IsVisible == true} · {rest?.ActualWidth ?? 0:0} × {rest?.ActualHeight ?? 0:0} DIP"
+            + $"\r\nCửa sổ nghỉ: {reminder?.IsVisible == true} · {reminder?.ActualWidth ?? 0:0} × {reminder?.ActualHeight ?? 0:0} DIP"
             + $"\r\nBộ nhớ tiến trình · Working set {process.WorkingSet64 / mib:F1} MiB · Private bytes {process.PrivateMemorySize64 / mib:F1} MiB";
     }
     public string Command(string cmd)

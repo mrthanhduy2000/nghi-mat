@@ -566,6 +566,7 @@ partial class Tests
             demo.Restart();
             demo.Rest();
             demo.Begin();
+            strip = new ReminderStrip(demo, action => action());
             strip.Paint();
             strip.Shot(Path.Combine(dir, "CornerBreak.png"));
             Check("Thanh nhỏ không tự kích hoạt", false, strip.ShowActivated);

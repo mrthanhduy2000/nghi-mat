@@ -109,9 +109,9 @@ func settle(_ delay: Double = 0.05) {
   precondition(m.online && m.normal && !c.quick.isVisible && !c.panel.isVisible)
   sample("idle")
 
-  let toast = c.midpointPanel!
   precondition(m.settings.midpoint == 20)
   autoreleasepool { m.set(.midpoint, 20); c.render() }
+  let toast = c.panel.isVisible ? c.panel! : c.midpointPanel!
   paint(toast)
   sample("midpoint")
   autoreleasepool { m.step(m.last + m.left); c.render() }

@@ -98,6 +98,11 @@ func screenLockChecks(_ parent: Files, check: (Bool, String) -> Void) {
     m.availability(false, hard: true)
     sample(c, 3, key: false)
     sample(c, 3.5, key: false)
+    if !pause {
+      check(m.online && m.phase == .welcome && m.left == 3 && m.cycle?.number == 1,
+            "Khóa rồi ngủ · \(phase) · Chào một lần sau khi thức")
+      advance(m, 3, 1344)
+    }
     check(m.online && m.normal && m.cycle?.number == 1 && m.cueTime == "10:00"
         && m.paused == pause && m.pauseUntil == deadline && m.pendingMinutes == nil
         && m.automatic == (phase != "wait") && !db.exists("manual-wait.json")

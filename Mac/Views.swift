@@ -73,7 +73,7 @@ struct SettingsView: View {
   private var pageIntro: String {
     switch page {
     case 0: return "Chọn nhịp làm việc và xem trước các khoảng nghỉ."
-    case 1: return "Chọn khung cảnh, kiểu bảng nhanh và thông tin trên thanh menu."
+    case 1: return "Chọn vị trí lời nhắc, khung cảnh và kiểu đồng hồ."
     case 2: return "Lời nhắc nhẹ trong lúc làm việc và hướng dẫn khi nghỉ."
     case 3: return "Chọn tiếng chuông và nghe thử ở âm lượng mong muốn."
     case 4: return "Khởi động, khóa màn hình và trạng thái của máy."

@@ -205,7 +205,7 @@ partial class Tests
         e.Event("off"); e.Event("on");
         check("K tắt màn hình khi dừng", (true,600), (e.Paused,e.Seconds));
         e.Toggle(); Advance(8);
-        e.Event("lock"); e.Event("off"); e.Event("on"); e.Event("unlock"); Advance(6);
+        e.Event("lock"); e.Event("off"); e.Event("on"); e.Event("unlock"); Advance(1 + Engine.WelcomeSeconds);
         check("K khóa và tắt màn hình", ("1/6",600), (e.SessionLabel,e.Seconds));
         e.ToggleResetOnLock();
         Advance(17);
@@ -344,7 +344,7 @@ partial class Tests
             (e.SessionLabel,e.Seconds,e.Snooze,e.Paused,e.PauseUntil ?? -1));
         check("N dọn bản tạm sau khi sửa tệp chính", false, e.Db.Has("timer-recovery.json"));
         e = Fresh(); e.Restart(); Advance(1265);
-        e.Event("lock"); e.Event("resume-auto"); e.Event("resume-user"); e.Event("unlock"); Advance(6);
+        e.Event("lock"); e.Event("resume-auto"); e.Event("resume-user"); e.Event("unlock"); Advance(1 + Engine.WelcomeSeconds);
         check("N máy thức sau khi mất tín hiệu ngủ lúc khóa", ("1/6",600), (e.SessionLabel,e.Seconds));
         e = Fresh(); e.Restart(); Advance(1235);
         e.ToggleResetOnLock(); e.Event("lock"); Advance(6); Restart(60);

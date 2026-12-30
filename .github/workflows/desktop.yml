@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   mac:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -15,6 +15,7 @@ jobs:
           persist-credentials: false
       - run: python3 -B phien_ban.py --check && python3 -B -m unittest test_release
       - run: bash Mac/build.sh
+      - run: bash Mac/test-install.sh
       - name: Verify window placement on an available display
         run: |
           if [[ "$(stat -f '%Su' /dev/console)" == "$(whoami)" ]]; then
@@ -44,5 +45,4 @@ jobs:
         working-directory: Windows
         shell: cmd
         run: |
-          dotnet publish src -c Release -r win-x64 --self-contained true -o Release || exit /b 1
-          call Test.cmd || (type Results\Tests.md & exit /b 1)
+          call Build.cmd || (if exist Results\Tests.md type Results\Tests.md & exit /b 1)

@@ -371,6 +371,7 @@ func checks(_ db: Files) {
     guard let image = bitmap.cgImage else { throw CocoaError(.fileWriteUnknown) }
     try snapshot("Midpoint", Image(decorative: image, scale: 2), toast.bounds.width, toast.bounds.height)
   }
+  try snapshot("Midpoint-Large", RestView(m: m), 1000, 620)
   try quick("During-Midpoint")
   m.resumeMidpoint(completed: true)
   try quick("Second-Half")
@@ -386,10 +387,16 @@ func checks(_ db: Files) {
   m.prefs.theme = 2
   m.set(.welcome, Model.welcomeDuration)
   try snapshot("Welcome", Welcome(m: m), 840, 420)
+  m.prefs.reminderPlacement = .topRight
+  try snapshot("Corner-Welcome", Welcome(m: m), 366, 112)
+  m.prefs.reminderPlacement = .center
   m.kind = .medium
   m.pendingMinutes = 60
   m.set(.notice, 10)
   try snapshot("Notice", RestView(m: m), 960, 560)
+  m.prefs.reminderPlacement = .bottomLeft
+  try snapshot("Corner-Notice", RestView(m: m), 366, 112)
+  m.prefs.reminderPlacement = .center
   try quick("Quick-Notice")
   m.pendingMinutes = 80
   m.kind = .short
@@ -405,6 +412,9 @@ func checks(_ db: Files) {
   m.kind = .short
   m.rest()
   try snapshot("Rest", RestView(m: m), 960, 560)
+  m.prefs.reminderPlacement = .bottomRight
+  try snapshot("Corner-Rest", RestView(m: m), 366, 112)
+  m.prefs.reminderPlacement = .center
   m.pendingMinutes = 80
   m.rhythm.minutes = 80
   m.left = 23

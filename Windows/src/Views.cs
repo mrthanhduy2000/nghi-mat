@@ -487,14 +487,16 @@ sealed class ReminderStrip : Sheet
     readonly Engine engine;
     bool reveal;
     int phase = int.MinValue;
-    public ReminderStrip(Engine e, Action<Action> run) : base(370, 118)
+    public bool IsGreeting { get; }
+    public ReminderStrip(Engine e, Action<Action> run) : base(370, 118, quiet: e.Phase == -3)
     {
         engine = e;
+        IsGreeting = e.Phase == -3;
         ShowActivated = false;
         Title = "Nghỉ Mắt · Thông báo";
         label = Text("", 18, 8, 258, 26, 14, Mint, true);
         clock = Text("", 278, 8, 87, 26, 17, Ink, true);
-        heading = Text("", 18, 32, 343, 34, 21, Ink, false, "Georgia");
+        heading = Text("", 18, IsGreeting ? 45 : 32, 343, 34, 21, Ink, false, "Georgia");
         primary = ButtonAt("", 18, 71, 147, 32, () =>
         {
             if (e.Phase == -1) run(e.Begin);
@@ -510,10 +512,16 @@ sealed class ReminderStrip : Sheet
         fill = Box(18, 109, 1, 3, 1, "B6E7D4");
         PreviewKeyDown += (_, args) =>
         {
-            if (args.Key == Key.Escape && !args.IsRepeat && e.CanFold)
+            if (args.Key == Key.Enter && e.Phase == 4 && !secondary.IsKeyboardFocused)
             {
                 args.Handled = true;
-                run(e.Fold);
+                if (!args.IsRepeat) run(e.Enter);
+            }
+            else if (args.Key == Key.Escape && !args.IsRepeat && (e.CanFold || e.Phase == -1))
+            {
+                args.Handled = true;
+                if (e.Phase == -1) run(e.Later);
+                else run(e.Fold);
             }
         };
     }
@@ -530,8 +538,8 @@ sealed class ReminderStrip : Sheet
         phase = p;
         bool greeting = p == -3, notice = p == -1, waiting = p == 4;
         bool timed = greeting || notice || (!waiting && (!e.Options.Quiet ^ reveal));
-        clock.Text = timed ? e.Time : "";
-        label.Text = greeting ? $"Phiên {e.SessionLabel}  ·  Sắp bắt đầu"
+        clock.Text = timed && !greeting ? e.Time : "";
+        label.Text = greeting ? $"Phiên {e.SessionLabel}  ·  Tự bắt đầu sau {e.Seconds} giây"
             : waiting ? $"Tiếp theo  ·  Phiên {e.SessionLabel}" : $"{e.BreakName}  ·  {e.LengthText}";
         heading.Text = p switch
         {

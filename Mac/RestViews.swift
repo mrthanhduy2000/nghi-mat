@@ -24,63 +24,7 @@ extension Model {
 private struct RestLandscape: View {
   let theme: Int
   let opening: CGRect
-  private var stripTitle: String {
-    if welcome { return "Làm việc \(m.settings.work) phút" }
-    if waiting { return "Đã nghỉ xong" }
-    if notice { return "Sắp đến giờ nghỉ" }
-    return title.0 + " " + title.1
-  }
-  private var strip: some View {
-    VStack(alignment: .leading, spacing: 7) {
-      HStack {
-        Text(welcome || waiting ? m.cycleTitle : caption)
-          .font(.system(size: 13, weight: .semibold)).foregroundStyle(accent)
-        Spacer()
-        if !waiting {
-          Text(m.time).font(.system(size: 17, weight: .medium, design: .rounded)).monospacedDigit()
-        }
-      }
-      Text(stripTitle).font(.system(size: 21, weight: .medium, design: .serif))
-      HStack(spacing: 12) {
-        if welcome {
-          Text("Tự bắt đầu sau \(Int(ceil(m.left))) giây").foregroundStyle(mint)
-        } else if notice {
-          Button("Nghỉ ngay") { m.rest() }
-          Button("Hoãn 5 phút") { m.snooze() }.disabled(m.testing > 0)
-        } else {
-          if waiting {
-            Button("Bắt đầu phiên mới") { m.startNext() }
-          } else {
-            Text(m.cycleTitle).foregroundStyle(mint)
-          }
-          Spacer()
-          Button("Thu gọn") { m.foldReminder() }
-        }
-      }.font(.system(size: 13, weight: .medium)).buttonStyle(.bordered).controlSize(.small)
-      GeometryReader { bar in
-        Capsule().fill(.white.opacity(0.18))
-          .overlay(alignment: .leading) {
-            Capsule().fill(accent).frame(width: bar.size.width * CGFloat(waiting ? 1 : m.progress))
-          }
-      }.frame(height: 3)
-    }
-    .lineLimit(1).minimumScaleFactor(0.78)
-    .padding(.horizontal, 18).frame(width: 366, height: 112)
-    .background(panelBase).foregroundStyle(.white)
-    .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(mint.opacity(0.38)))
-    .environment(\.colorScheme, .dark)
-  }
-
   var body: some View {
-    if m.prefs.reminderPlacement == .center {
-      fullScene
-    } else {
-      GeometryReader { bounds in
-        strip.scaleEffect(min(1, bounds.size.width / 366, bounds.size.height / 112), anchor: .topLeading)
-      }
-    }
-  }
-  private var fullScene: some View {
     GeometryReader { g in
       let w = g.size.width, h = g.size.height
       ZStack {
@@ -200,7 +144,63 @@ private struct RestScene: View {
     }
   }
 
+  private var stripTitle: String {
+    if welcome { return "Làm việc \(m.settings.work) phút" }
+    if waiting { return "Đã nghỉ xong" }
+    if notice { return "Sắp đến giờ nghỉ" }
+    return title.0 + " " + title.1
+  }
+  private var strip: some View {
+    VStack(alignment: .leading, spacing: 7) {
+      HStack {
+        Text(welcome || waiting ? m.cycleTitle : caption)
+          .font(.system(size: 13, weight: .semibold)).foregroundStyle(accent)
+        Spacer()
+        if !waiting {
+          Text(m.time).font(.system(size: 17, weight: .medium, design: .rounded)).monospacedDigit()
+        }
+      }
+      Text(stripTitle).font(.system(size: 21, weight: .medium, design: .serif))
+      HStack(spacing: 12) {
+        if welcome {
+          Text("Tự bắt đầu sau \(Int(ceil(m.left))) giây").foregroundStyle(mint)
+        } else if notice {
+          Button("Nghỉ ngay") { m.rest() }
+          Button("Hoãn 5 phút") { m.snooze() }.disabled(m.testing > 0)
+        } else {
+          if waiting {
+            Button("Bắt đầu phiên mới") { m.startNext() }
+          } else {
+            Text(m.cycleTitle).foregroundStyle(mint)
+          }
+          Spacer()
+          Button("Thu gọn") { m.foldReminder() }
+        }
+      }.font(.system(size: 13, weight: .medium)).buttonStyle(.bordered).controlSize(.small)
+      GeometryReader { bar in
+        Capsule().fill(.white.opacity(0.18))
+          .overlay(alignment: .leading) {
+            Capsule().fill(accent).frame(width: bar.size.width * CGFloat(waiting ? 1 : m.progress))
+          }
+      }.frame(height: 3)
+    }
+    .lineLimit(1).minimumScaleFactor(0.78)
+    .padding(.horizontal, 18).frame(width: 366, height: 112)
+    .background(panelBase).foregroundStyle(.white)
+    .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(mint.opacity(0.38)))
+    .environment(\.colorScheme, .dark)
+  }
+
   var body: some View {
+    if m.prefs.reminderPlacement == .center {
+      fullScene
+    } else {
+      GeometryReader { bounds in
+        strip.scaleEffect(min(1, bounds.size.width / 366, bounds.size.height / 112), anchor: .topLeading)
+      }
+    }
+  }
+  private var fullScene: some View {
     GeometryReader { g in
       let w = g.size.width, h = g.size.height
       let compact = h < 465 || w < 765
