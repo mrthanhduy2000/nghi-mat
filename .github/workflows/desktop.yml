@@ -1,0 +1,36 @@
+name: Desktop checks
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B phien_ban.py --check && python3 -B -m unittest test_release
+      - run: bash Mac/build.sh
+      - name: Verify window placement on an available display
+        run: |
+          if [[ "$(stat -f '%Su' /dev/console)" == "$(whoami)" ]]; then
+            Mac/NghiMat.app/Contents/MacOS/NghiMat --window-check
+          else
+            echo "No signed-in desktop, skipping real-window tests"
+          fi
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet run -c Release --project Windows/CheckCore
+      - run: dotnet build -c Release Windows/src/NghiMat.csproj
