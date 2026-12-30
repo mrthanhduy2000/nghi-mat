@@ -651,13 +651,16 @@ final class Model: ObservableObject {
 }
 extension Model {
   func diagnose() {
-    let text =
-      [
-        title, cycleTitle, settings.profile, nextCue, report, sensor, checked,
-        "Lịch " + settings.values.map(String.init).joined(separator: " / "),
-        "Chủ đề " + themes[prefs.theme], "Đăng nhập " + (login ? "bật" : "tắt"), db.problem,
-      ]
-      + events.suffix(20).map { $0.at + " " + $0.event + " " + $0.detail }
+    let scheduleText = settings.values.map { String($0) }.joined(separator: " / ")
+    var text: [String] = [title, cycleTitle, settings.profile, nextCue, report, sensor, checked]
+    text.append("Lịch " + scheduleText)
+    text.append("Chủ đề " + themes[prefs.theme])
+    text.append("Vị trí thông báo · " + prefs.reminderPlacement.label)
+    text.append(login ? "Đăng nhập bật" : "Đăng nhập tắt")
+    text.append(db.problem)
+    for entry in events.suffix(20) {
+      text.append("\(entry.at) \(entry.event) \(entry.detail)")
+    }
     let file = "Kiem-tra-nhan-dien.txt"
     if db.write(file, text.joined(separator: "\n")) && !silent {
       NSWorkspace.shared.open(db.path(file))

@@ -216,6 +216,9 @@ func checks(_ db: Files) {
     CGRect(x: 0, y: 101, width: 1470, height: 822),
     CGRect(x: -1920, y: 40, width: 1920, height: 1040), CGRect(x: 0, y: 0, width: 800, height: 490),
   ]
+  m.diagnose()
+  check(db.string("Kiem-tra-nhan-dien.txt")?.contains("Vị trí thông báo · Giữa màn hình") == true,
+        "Báo cáo nêu đúng vị trí mặc định")
   let legacyStyle = try! JSONDecoder().decode(Comfort.self, from: Data(#"{"label":false}"#.utf8))
   check(legacyStyle.reminderPlacement == .center && !legacyStyle.label, "Mặc định giữa màn hình, giữ tùy chọn cũ")
   let unknownStyle = try! JSONDecoder().decode(Comfort.self, from: Data(#"{"label":false,"reminderPlacement":"unknown"}"#.utf8))

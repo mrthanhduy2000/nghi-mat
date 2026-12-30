@@ -18,6 +18,7 @@ partial class Preferences : Sheet
     Comfort opt = new();
     readonly Button[] placements = new Button[5];
     static readonly string[] placementNames = ["Lớn ở giữa", "Trên phải", "Trên trái", "Dưới trái", "Dưới phải"];
+    internal static string PlacementName(ReminderPlacement place) => placementNames[(int)place];
     Button quiet = null!, blink = null!;
     TextBlock feedback = null!, description = null!, linkError = null!;
     int page, midpoint;

@@ -23,7 +23,11 @@ jobs:
           swiftc Mac/ReminderLayout.swift Tests/ReminderLayoutTests.swift -o "$RUNNER_TEMP/check-layout"
           "$RUNNER_TEMP/check-layout"
   mac:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +47,7 @@ jobs:
         run: python3 -B Dong-goi.py
       - uses: actions/upload-artifact@v4
         with:
-          name: NghiMat-Mac
+          name: NghiMat-Mac-${{ matrix.os }}
           path: Release/NghiMat-Mac-*.zip
           if-no-files-found: error
           retention-days: 14
