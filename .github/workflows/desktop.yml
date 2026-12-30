@@ -5,7 +5,23 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B phien_ban.py --check && python3 -B -m unittest test_release
+      - name: Parse Swift and verify layout and settings
+        run: |
+          swiftc -frontend -parse Mac/*.swift
+          swiftc Mac/ReminderLayout.swift Tests/ReminderLayoutTests.swift -o "$RUNNER_TEMP/check-layout"
+          "$RUNNER_TEMP/check-layout"
   mac:
     runs-on: macos-15
     timeout-minutes: 15
@@ -23,6 +39,14 @@ jobs:
           else
             echo "No signed-in desktop, skipping real-window tests"
           fi
+      - name: Package macOS app
+        run: python3 -B Dong-goi.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NghiMat-Mac
+          path: Release/NghiMat-Mac-*.zip
+          if-no-files-found: error
+          retention-days: 14
   windows:
     runs-on: windows-latest
     timeout-minutes: 15
@@ -46,3 +70,13 @@ jobs:
         shell: cmd
         run: |
           call Build.cmd || (if exist Results\Tests.md type Results\Tests.md & exit /b 1)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NghiMat-Windows-x64
+          path: |
+            Windows/Release/NghiMat.exe
+            Windows/Release/*.cmd
+            Windows/Release/README.txt
+            Windows/Release/*.html
+          if-no-files-found: error
+          retention-days: 14

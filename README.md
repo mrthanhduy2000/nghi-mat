@@ -2,12 +2,18 @@
 
 Ứng dụng nhắc nghỉ mắt bằng tiếng Việt cho **macOS và Windows**. Nhìn lên thanh menu hoặc khay hệ thống để biết còn bao lâu đến lần nghỉ tiếp theo. Khi đến giờ, bạn có thể nghe chuông, nhìn ra xa và chờ âm báo kết thúc mà không cần theo dõi đồng hồ.
 
-[**Tải cho Mac**](https://github.com/mrthanhduy2000/nghi-mat/releases/download/v1.2/NghiMat-Mac-1.2.zip) · [**Tải cho Windows**](https://github.com/mrthanhduy2000/nghi-mat/releases/download/v1.2/NghiMat-Windows-x64-1.2.zip) · [Điểm mới của bản 1.2](https://github.com/mrthanhduy2000/nghi-mat/releases/tag/v1.2)
+[**Tải bản ổn định 1.2 cho Mac**](https://github.com/mrthanhduy2000/nghi-mat/releases/download/v1.2/NghiMat-Mac-1.2.zip) · [**Tải 1.2 cho Windows**](https://github.com/mrthanhduy2000/nghi-mat/releases/download/v1.2/NghiMat-Windows-x64-1.2.zip) · [Điểm mới của bản 1.2](https://github.com/mrthanhduy2000/nghi-mat/releases/tag/v1.2)
 
 <p align="center">
   <img src="docs/images/bang-nhanh.png" width="32%" alt="Bảng nhanh trên Mac đang ở nửa đầu phiên 3 trên 6, còn 9 phút 38 giây">
   <img src="docs/images/nghi-mat.png" width="64.4%" alt="Cửa sổ nghỉ ngắn với hướng dẫn chớp mắt nhẹ nhàng, đang ẩn đồng hồ">
 </p>
+
+## Thông báo trong mã nguồn 1.3
+
+Trong **Cài đặt → Hiển thị**, chọn **Giữa** để dùng cửa sổ lớn theo mặc định. Chọn một trong bốn góc để dùng thanh nhỏ. Lựa chọn áp dụng cho nghỉ giữa phiên, báo trước và nghỉ cuối phiên. Khi mở máy, lời chào hiện thời lượng làm việc trong **3 giây** trước khi phiên mới bắt đầu. Nếu đã tạm dừng, đồng hồ vẫn chờ bạn.
+
+Mã nguồn 1.3 mang mã cài đặt **6.3.0**. Các liên kết tải ổn định ở trên vẫn trỏ tới 1.2. Xem [kiểm thử và gói dùng thử](https://github.com/mrthanhduy2000/nghi-mat/actions/workflows/desktop.yml) trên GitHub Actions.
 
 ## Bắt đầu
 

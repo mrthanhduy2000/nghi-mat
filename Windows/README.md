@@ -1,8 +1,14 @@
-# Nghỉ Mắt 1.2 · Windows 10/11 x64
+# Nghỉ Mắt 1.3 · Windows 10/11 x64
 
-Bản 1.2 dùng mã 6.2.0 trong ứng dụng và nhật ký kỹ thuật. Xem [lịch sử cập nhật](Lich-su.html) để so sánh với các đợt phát hành trước.
+Bản 1.3 dùng mã 6.3.0 trong ứng dụng và nhật ký kỹ thuật. Xem [lịch sử cập nhật](Lich-su.html) để so sánh với các đợt phát hành trước.
 
 Mở [hướng dẫn nhanh](Huong-dan.html) bằng trình duyệt. Hướng dẫn chạy ngoại tuyến. Khi đã bật tự chạy, ứng dụng tự mở khi đăng nhập Windows. Không cần bấm biểu tượng mỗi sáng.
+
+## Vị trí thông báo
+
+Vào **Hiển thị → Thông báo nghỉ và mở máy**. Mặc định cửa sổ lớn xuất hiện ở **Giữa**. Bốn lựa chọn còn lại hiển thị thanh nhỏ ở góc **Trên phải**, **Trên trái**, **Dưới trái** hoặc **Dưới phải**. Ứng dụng lưu lựa chọn ngay, không đổi lịch và tiến độ. Chọn **Thu gọn** để ẩn lời nhắc trong lúc đồng hồ vẫn chạy.
+
+Lời chào khi mở máy hiện số phút làm việc trong **3 giây** trước khi bắt đầu phiên. Có thể tắt mục này từ menu chuột phải của biểu tượng con mắt. Ứng dụng giữ nguyên trạng thái nếu bạn đã tạm dừng.
 
 ## Nghỉ mà không cần nhìn đồng hồ
 
@@ -68,7 +74,7 @@ Lịch kết thúc phiên của chế độ Đang phục hồi và Bình thườ
 
 Cứ sau 120 phút lịch lặp lại. Nhãn 1/6 đến 6/6 theo chu kỳ độc lập với số phiên đủ hôm nay. Giờ làm hôm nay gồm thời gian hoãn và bỏ qua nghỉ, tạm dừng, lượt thử. Hoãn không cộng thêm phiên đủ. Khi trùng mốc chỉ có một lần nghỉ. Thay đổi lịch sẽ bắt đầu lại từ phiên đầu tiên.
 
-- Khi màn hình khả dụng, lời nhắc mở máy chạy 5 giây rồi bắt đầu làm việc. Mỗi khi kết thúc một phiên, ứng dụng báo trước 10 giây rồi tự vào nghỉ.
+- Khi màn hình khả dụng, lời nhắc mở máy hiện thời lượng phiên trong 3 giây rồi bắt đầu làm việc. Mỗi khi kết thúc một phiên, ứng dụng báo trước 10 giây rồi tự vào nghỉ.
 - Trong lúc báo, bấm Hoãn 5 phút hoặc Esc khi cửa sổ có tiêu điểm. Lần nhắc sau giữ nguyên loại nghỉ.
 - Chọn Thu gọn để ẩn cửa sổ trong khi vẫn đếm. Mở lại từ Hiện cửa sổ nghỉ trong menu khay. Nghỉ trưa 25 phút được chọn thủ công trong cùng menu.
 - Mở Lịch nghỉ… để thay đổi từng mốc, thời lượng hoặc thời gian báo. Mốc vừa và dài phải chia hết cho mốc ngắn. Số giây nhắm mắt nằm trong tổng nghỉ ngắn, mặc định 0. Khôi phục mặc định điền lại các ô. Lưu và bắt đầu lại áp dụng lịch. Hủy hoặc Esc giữ nguyên phiên.
@@ -113,7 +119,7 @@ comfort.json lưu lựa chọn hiển thị, âm báo, màu thích ứng và rhy
 
 Dùng menu chuột phải **Xuất lịch sử sang Mac hoặc Windows…** để lưu JSON phiên bản 1. Trên máy đích chọn **Nhập lịch sử từ JSON…**. Tệp lưu các đoạn làm việc đã chốt, thời gian của đoạn đang chạy tính đến lúc xuất và bộ đếm nghỉ, hoãn theo ngày. Lịch và đồng hồ trên máy đích được giữ nguyên. Tệp tối đa 64 MB, 500.000 đoạn. Khi gộp, ứng dụng giữ các khoảng giờ cũ, bỏ qua các đoạn trùng và lấy số lớn hơn theo từng loại thống kê cùng ngày. Hai máy sử dụng độc lập cùng ngày có thể bị đếm thiếu. Nếu xuất nhiều lần trong cùng một đoạn, lần gộp sau sẽ bỏ qua cả đoạn đã trùng. Để chuyển đủ đoạn cuối, hãy tạm dừng trước lần xuất đầu tiên. Đây là thao tác trao đổi tệp thủ công. Không gửi dữ liệu lên mạng.
 
-timer-state.json giữ đồng hồ, daily-counts.json giữ thống kê nghỉ. Nếu không ghi được một trong hai tệp chính, ứng dụng thử lưu vào timer-recovery.json hoặc pending-daily-counts.json, sau đó hợp nhất khi ghi được trở lại. Khi đang nhập, pending-history-import.json giữ những đoạn đã nhận và số lượt cần gộp. Nếu ghi lỗi sau bước này, ứng dụng thử lại khi mở lần tới. Tránh xóa tệp đang chờ. history-incremental.json lưu tối đa 127 đoạn bổ sung trước khi gộp vào tệp gốc. Dùng Xuất lịch sử để sao chép trọn bộ. history-pending.json giữ hàng đợi nếu ghi lỗi. Tệp có dòng lỗi được lưu nguyên bản riêng trước khi thay thế. Nếu hai tệp chính đều hỏng, dữ liệu mới được ghi vào history-safe.json. Xem cảnh báo trong Kiểm tra nhận diện và lịch sử. Nếu cập nhật từ 3.1, bản cũ chưa biết chốt đủ trạng thái cho 6.2.0. Cần kết thúc nghỉ đang diễn ra trước lần chuyển đầu tiên.
+timer-state.json giữ đồng hồ, daily-counts.json giữ thống kê nghỉ. Nếu không ghi được một trong hai tệp chính, ứng dụng thử lưu vào timer-recovery.json hoặc pending-daily-counts.json, sau đó hợp nhất khi ghi được trở lại. Khi đang nhập, pending-history-import.json giữ những đoạn đã nhận và số lượt cần gộp. Nếu ghi lỗi sau bước này, ứng dụng thử lại khi mở lần tới. Tránh xóa tệp đang chờ. history-incremental.json lưu tối đa 127 đoạn bổ sung trước khi gộp vào tệp gốc. Dùng Xuất lịch sử để sao chép trọn bộ. history-pending.json giữ hàng đợi nếu ghi lỗi. Tệp có dòng lỗi được lưu nguyên bản riêng trước khi thay thế. Nếu hai tệp chính đều hỏng, dữ liệu mới được ghi vào history-safe.json. Xem cảnh báo trong Kiểm tra nhận diện và lịch sử. Nếu cập nhật từ 3.1, bản cũ chưa biết chốt đủ trạng thái cho 6.3.0. Cần kết thúc nghỉ đang diễn ra trước lần chuyển đầu tiên.
 
 ## Cơ sở lựa chọn
 

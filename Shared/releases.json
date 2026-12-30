@@ -70,5 +70,11 @@
     "title": "Nhắc nghỉ nhẹ hơn, giảm tải khi mở cài đặt",
     "detail": "Trên Mac, lời nhắc 20 giây dùng cửa sổ gọn hơn. Đồng hồ và cảm biến cập nhật riêng. Biểu đồ chỉ điều chỉnh phần thời gian đang chạy. Âm báo giữ cách phát cũ và đọc ít dữ liệu hơn khi vẽ dạng sóng. Trên Windows, việc nạp, thống kê và xuất lịch sử cần ít bộ nhớ hơn.",
     "source": "Kiểm thử và bảng đo bộ nhớ 6.2.0"
+  },
+  {
+    "build": "6.3.0",
+    "title": "Chọn vị trí lời nhắc nghỉ",
+    "detail": "Cửa sổ lớn ở giữa là mặc định, kể cả khi nghỉ giữa phiên. Chọn một trong bốn góc để dùng thanh nhỏ. Khi mở máy, thông báo hiện thời lượng phiên trong 3 giây. Đổi vị trí vẫn giữ tiến độ.",
+    "source": "Cài đặt hiển thị trên Mac và Windows"
   }
 ]

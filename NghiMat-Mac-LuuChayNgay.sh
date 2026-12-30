@@ -1,10 +1,10 @@
 #!/bin/bash
-# Nghỉ Mắt 6.2.0 · macOS
+# Nghỉ Mắt 6.3.0 · macOS
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")"
 src="$PWD/Mac/NghiMat.app"
-version=6.2.0
+version=6.3.0
 label=vn.cagao.nghimat
 support="$HOME/Library/Application Support"
 dir="$support/NghiMatMac"

@@ -1,18 +1,24 @@
-# Nghỉ Mắt 1.2 · Mac
+# Nghỉ Mắt 1.3 · Mac
 
-Bản 1.2 có mã 6.2.0. Trong cài đặt và tệp trạng thái bạn vẫn thấy 6.2.0. Xem [lịch sử cập nhật](Lich-su.html) để đối chiếu các mốc từ 0.1.
+Bản 1.3 có mã 6.3.0. Trong cài đặt và tệp trạng thái bạn vẫn thấy 6.3.0. Xem [lịch sử cập nhật](Lich-su.html) để đối chiếu các mốc từ 0.1.
 
 Nếu bạn mở lại bộ cập nhật và ứng dụng, tệp chạy nền lẫn mục đăng nhập đều khớp bản đang hoạt động, bộ cài giữ nguyên phiên, không khởi động lại và không tạo thêm bản sao. Khi tệp chạy nền đã đổi, ứng dụng cần sửa chữa hoặc bị dừng, bộ cài vẫn thực hiện quy trình kiểm tra và cài đặt đầy đủ.
 
 ## Cập nhật ứng dụng
 
-Nếu đang dùng thư mục dự án trên Mac, nhấp đúp **Cap-nhat-Nghi-Mat.command** trong Finder. Nếu nhận bản ZIP, giải nén rồi mở tệp đó bên trong thư mục vừa giải nén. Để nguyên thư mục Mac và tệp .sh bên cạnh tệp .command. Chờ dòng “Nghỉ Mắt 6.2.0 đã sẵn sàng” rồi mở biểu tượng mắt trên thanh menu. Bản đang chạy hiển thị ở cuối thanh bên trong Cài đặt khi cửa sổ đủ rộng.
+Nếu đang dùng thư mục dự án trên Mac, nhấp đúp **Cap-nhat-Nghi-Mat.command** trong Finder. Nếu nhận bản ZIP, giải nén rồi mở tệp đó bên trong thư mục vừa giải nén. Để nguyên thư mục Mac và tệp .sh bên cạnh tệp .command. Chờ dòng “Nghỉ Mắt 6.3.0 đã sẵn sàng” rồi mở biểu tượng mắt trên thanh menu. Bản đang chạy hiển thị ở cuối thanh bên trong Cài đặt khi cửa sổ đủ rộng.
 
 Bộ cài sao lưu trước khi thay ứng dụng và giữ lịch sử, lựa chọn sau nghỉ cùng các lịch tùy chỉnh. Lịch mặc định gốc của 4.0 chuyển sang Đang phục hồi một lần. Nếu dùng chế độ thủ công, bạn có thể bấm **Bắt đầu phiên mới** ngay trên bảng nhanh sau khi nghỉ. Nhấn Enter cũng được khi bảng có tiêu điểm. Menu ba chấm vẫn có mục mở lại cửa sổ nghỉ.
 
 Ứng dụng lưu đồng hồ riêng cho lúc đang làm, nghỉ giữa phiên, báo trước, hoãn, nghỉ và chờ thủ công. Tắt rồi mở lại ứng dụng sẽ giữ phần còn lại nếu máy vẫn thức. Trong thời gian ứng dụng đóng, giờ làm và giờ hoãn đứng yên. Một lượt nghỉ đang chạy vẫn trừ thời gian thực. Nếu ứng dụng đã dừng đồng hồ do mất tín hiệu màn hình, thời gian vắng mặt được loại ra. Khi nhận được tín hiệu khóa, mặc định ứng dụng kết thúc luôn chu kỳ cũ. Lựa chọn thu gọn và hiện đồng hồ được giữ trong cùng lượt nghỉ. Lượt nghỉ đã tạm dừng giữ nguyên số dư. Nếu máy ngủ hoặc sang ngày mới, thời gian làm sẽ về phiên đầu. Bản 4.x chỉ ghi số dư làm việc khi tạm dừng nên không thể khôi phục thông tin về lượt hoãn bị mất trước khi nâng cấp.
 
 Khi qua nửa đêm giữa lần nghỉ 20 giây, ứng dụng cho nghỉ hết phần còn lại rồi bắt đầu đủ hai nửa của phiên đầu ngày. Phiên kết thúc đúng 00:00 được tính vào ngày vừa làm việc. Ngày trong tệp chuyển máy dùng dương lịch theo múi giờ của thiết bị.
+
+## Chọn cách hiện lời nhắc
+
+Trong **Cài đặt → Hiển thị → Thông báo nghỉ ngơi**, chọn hình minh họa vị trí bạn muốn. **Giữa** là mặc định và dùng cửa sổ lớn cho cả mốc nghỉ 20 giây lẫn nghỉ cuối phiên. Chọn **Trên phải**, **Trên trái**, **Dưới trái** hoặc **Dưới phải** để dùng thanh nhỏ trên màn hình đang có con trỏ. Thay đổi được lưu ngay và không đặt lại đồng hồ.
+
+Khi mở máy, ứng dụng báo thời lượng phiên trong **3 giây** ở cùng vị trí. Ví dụ ở lịch Đang phục hồi, một phiên dài **20 phút** và có một lần nghỉ 20 giây sau 10 phút. Tắt **Báo thời lượng phiên trong 3 giây khi mở máy** nếu muốn làm việc ngay. Phiên đã tạm dừng vẫn chờ bạn bấm tiếp tục.
 
 ## Bảng nhanh
 
@@ -73,7 +79,7 @@ Mở bánh răng, chọn **Lịch nghỉ**, chọn chế độ rồi bấm **Lư
 | Khô mắt nhiều | 15 phút | 20 giây sau 7 phút 30 giây | 45 giây | 5 phút sau 45 phút | 15 phút sau 90 phút | 25 phút |
 | Bình thường | 20 phút | Tắt | 30 giây | 5 phút sau 60 phút | 15 phút sau 120 phút | 22 phút |
 
-Đồng hồ lớn và thanh menu đếm đến lần nghỉ gần nhất. Khi đang phục hồi, 10 phút đầu kết thúc bằng lời nhắc nhỏ ở góc trên bên phải. Sau 20 giây, ứng dụng tự tiếp tục 10 phút còn lại của cùng phiên. Thu gọn vẫn đếm, còn **Bỏ qua** không ghi một lượt nghỉ. Hết cả phiên mới áp dụng lựa chọn tự bắt đầu hay chờ Enter. Một chu kỳ mặc định có 120 phút làm việc và 24 phút nghỉ, chưa tính báo trước, hoãn và chờ. Mốc 60 và 120 phút chỉ có một lượt nghỉ cuối phiên.
+Đồng hồ lớn và thanh menu đếm đến lần nghỉ gần nhất. Khi đang phục hồi, 10 phút đầu kết thúc bằng lời nhắc nghỉ tại vị trí đã chọn. Sau 20 giây, ứng dụng tự tiếp tục 10 phút còn lại của cùng phiên. Thu gọn vẫn đếm, còn **Bỏ qua** không ghi một lượt nghỉ. Hết cả phiên mới áp dụng lựa chọn tự bắt đầu hay chờ Enter. Một chu kỳ mặc định có 120 phút làm việc và 24 phút nghỉ, chưa tính báo trước, hoãn và chờ. Mốc 60 và 120 phút chỉ có một lượt nghỉ cuối phiên.
 
 Nghỉ ngắn 30 giây có hai bước. Đầu tiên chớp mắt nhẹ trong 10 giây rồi nhìn xa 20 giây. Nếu bạn tùy chỉnh thời gian nhắm mắt, ứng dụng giữ đúng các bước tùy chỉnh. Các mốc này là lựa chọn nhắc giờ, không thay thế hướng dẫn sau phẫu thuật. Các mẫu **20–20–20** và **Phiên 15 phút** vẫn dùng được. Lịch nhắc thuốc hoàn toàn tách biệt.
 
@@ -107,7 +113,7 @@ Khi chỉ mất tín hiệu hiển thị hoặc khi đã tắt quy tắc đặt 
 
 Khi máy ngủ hoặc đóng nắp, ứng dụng chốt đoạn đang làm và dừng âm báo. Sau khi máy thức, ứng dụng chờ xác nhận nắp, màn hình và phiên mở khóa. Nếu mất mẫu nắp, cơ chế dự phòng chờ ít nhất 12 giây và cần màn hình tích hợp hoạt động. Màn hình ngoài sáng riêng lẻ không đủ để xác nhận mở nắp.
 
-Khi sẵn sàng, thông báo giữa màn hình hiện 5 giây nếu đã bật. Phiên mới bắt đầu với đủ thời lượng làm việc. Các phiên đã hoàn thành trong ngày vẫn được tính. Nếu đang tạm dừng khi ngủ, ứng dụng giữ trạng thái dừng và đặt lại số dư về một phiên đầy đủ. Mở Hệ thống để xem tình trạng cảm biến, thời điểm và lý do gần nhất đồng hồ về phiên đầu nếu nhật ký còn lưu. Khi có nhiều tín hiệu liên tiếp từ một lần gập, ứng dụng chỉ ghi một lần đặt lại cho đến khi máy sẵn sàng.
+Khi sẵn sàng, thông báo hiện 3 giây ở vị trí đã chọn nếu đã bật. Phiên mới bắt đầu với đủ thời lượng làm việc. Các phiên đã hoàn thành trong ngày vẫn được tính. Nếu đang tạm dừng khi ngủ, ứng dụng giữ trạng thái dừng và đặt lại số dư về một phiên đầy đủ. Mở Hệ thống để xem tình trạng cảm biến, thời điểm và lý do gần nhất đồng hồ về phiên đầu nếu nhật ký còn lưu. Khi có nhiều tín hiệu liên tiếp từ một lần gập, ứng dụng chỉ ghi một lần đặt lại cho đến khi máy sẵn sàng.
 
 ## Sử dụng hằng ngày
 
@@ -149,12 +155,12 @@ Lệnh trên giữ lịch tùy chỉnh đang có. Chỉ thêm `--new` sau `insta
 bash Mac/build.sh
 bash Mac/test-install.sh
 Mac/NghiMat.app/Contents/MacOS/NghiMat --check
-Mac/NghiMat.app/Contents/MacOS/NghiMat --preview "$PWD/Results/6.2.0" --history-only
+Mac/NghiMat.app/Contents/MacOS/NghiMat --preview "$PWD/Results/6.3.0" --history-only
 # Kiểm tra ảnh đồng hồ và vòng đời cửa sổ trong phiên không có WindowServer.
 python3 Mac/test-views.py
 # Hai lệnh sau cần phiên macOS có giao diện và quyền truy cập WindowServer.
 Mac/NghiMat.app/Contents/MacOS/NghiMat --window-check
-Mac/NghiMat.app/Contents/MacOS/NghiMat --preview "$PWD/Results/6.2.0"
+Mac/NghiMat.app/Contents/MacOS/NghiMat --preview "$PWD/Results/6.3.0"
 ```
 
 Các phép thử dùng thư mục tạm. Lệnh --preview kết xuất hình từ các view SwiftUI với dữ liệu mẫu. Khi chạy bản đóng gói không có phiên đồ họa, lệnh dùng --history-only bỏ qua ảnh AppKit của lời nhắc 20 giây. Tệp Mac/audio.py tạo WAV từ công thức trong Chime.cs. Hai ảnh nền lấy từ gói bàn giao. Bộ kiểm tra từ mã nguồn cần giữ thư mục Shared cạnh Mac và Windows. Gói cài Mac đã chứa các mẫu kiểm thử bên trong ứng dụng.

@@ -1,4 +1,4 @@
-# Đối chiếu Nghỉ Mắt 1.2 · mã 6.2.0
+# Đối chiếu Nghỉ Mắt 1.3 · mã 6.3.0
 
 | Phạm vi | Windows | Cách xác minh |
 |---|---|---|
@@ -12,6 +12,7 @@
 | Khóa màn hình 5.0.2 | Engine.cs, TimerState.cs, Desktop.cs, Windows.cs | Nhóm P tái hiện khóa khi nghỉ 4/6, màn hình sáng hoặc tắt, gập và ngủ, bật lại trong lúc khóa, tắt quy tắc và hẹn giờ |
 | Giao diện 6.0.0 | Glance.cs, Views.cs, ActivitySheet.cs, Preferences.cs | Nhóm Q đối chiếu tiến độ từng nửa phiên, hướng dẫn hai bước, số liệu tuần, tổng nghỉ chu kỳ và đặt lại khi khóa. Nhóm G–J bổ sung ảnh khi chạy trên Windows. |
 | Đồng hồ và ảnh nền 6.1.0 | TimerState.cs, Engine.cs, Views.cs, Glance.cs, Desktop.cs | Nhóm R kiểm tra nhãn, giờ dự kiến, lớp ảnh theo thời gian và cỡ ảnh. Các ca R WPF kiểm tra ảnh thực sau giải mã, đổi cảnh, ẩn và mở lại. |
+| Vị trí thông báo 6.3.0 | Engine.cs, Preferences.cs, Views.cs, Desktop.cs, Windows.cs | Năm vị trí, chuyển đổi màn hình, lời chào ba giây, kiểm tra thanh nhỏ và trạng thái đã lưu |
 | Bộ nhớ 6.2.0 | Data.cs, Exchange.cs, Engine.cs, TimerState.cs, Desktop.cs | Nhóm S kiểm tra dữ liệu cũ, tệp bị cắt, dòng lỗi, giờ lùi, ranh giới tháng và nhãn khay. CheckCore --memory đo riêng phần lịch sử. |
 | Bộ cài | Program.cs, integration.ps1 | Dùng tài khoản thử riêng trong thư mục tạm. Xác minh lối tắt, lỗi dừng, lỗi cập nhật, tự chạy và gỡ |
 

@@ -1,4 +1,10 @@
-# Nghỉ Mắt 1.2 · mã 6.2.0
+# Nghỉ Mắt 1.3 · mã 6.3.0
+
+## Vị trí thông báo
+
+- Kiểm tra cửa sổ lớn mặc định, thanh gọn ở bốn góc và lời chào 3 giây. Đổi vị trí khi đang nghỉ phải giữ nguyên thời gian.
+- Thử khi khóa rồi gập máy, đang tạm dừng và đang chờ bắt đầu thủ công. Không lặp lời chào hay trừ thời gian phiên mới.
+- Kiểm tra vị trí trên màn hình phụ, chữ ở chế độ tương phản cao và nút thu gọn.
 
 ## Bộ nhớ khi dùng lâu
 

@@ -4,8 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # A legacy binary does not implement the installer helper, and could treat
 # the new CLI arguments as a request to launch the GUI.
-[[ $(plutil -extract CFBundleShortVersionString raw Mac/NghiMat.app/Contents/Info.plist) == 6.2.0 ]] ||
-  { echo "Hãy biên dịch Nghỉ Mắt 6.2.0 trước khi kiểm thử bộ cài." >&2; exit 1; }
+[[ $(plutil -extract CFBundleShortVersionString raw Mac/NghiMat.app/Contents/Info.plist) == 6.3.0 ]] ||
+  { echo "Hãy biên dịch Nghỉ Mắt 6.3.0 trước khi kiểm thử bộ cài." >&2; exit 1; }
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/NghiMatTests.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 export HOME="$tmp/home" PATH="$tmp:$PATH" TEST_PID="$$"
@@ -96,7 +96,7 @@ expect_failure() {
   [[ ! -e "$data/flush.request" && ! -e "$data/upgrade.request" && ! -e "$support/.NghiMatMac-installer.lock" ]]
   [[ ! -e "$HOME/fail" && ! -e "$HOME/fail-bootout" && ! -e "$HOME/mismatch" && ! -e "$HOME/migration-failure" ]]
 }
-live() { grep -q '^6[.]2[.]0 ' "$data/ready" && [[ -f "$HOME/job" ]]; }
+live() { grep -q '^6[.]3[.]0 ' "$data/ready" && [[ -f "$HOME/job" ]]; }
 # The stub application answers only after it has saved an in-progress segment.
 # Simulate a real process with the live parent PID rather than a stale string.
 respond() {

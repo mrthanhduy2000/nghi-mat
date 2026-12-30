@@ -432,7 +432,7 @@ class Desktop : IDisposable
         const double mib = 1024 * 1024;
         Sheet? reminder = (Sheet?)strip ?? rest;
         return e.Diagnostics()
-            + $"\r\nNghỉ Mắt 6.2.0 · {e.Options.Theme} · Ẩn số khi nghỉ: {e.Options.Quiet} · Nhắc chớp mắt: {e.Options.Blink}"
+            + $"\r\nNghỉ Mắt 6.3.0 · {e.Options.Theme} · Ẩn số khi nghỉ: {e.Options.Quiet} · Nhắc chớp mắt: {e.Options.Blink}"
             + $"\r\nChuông: {e.Options.Sound} · {Chime.Title(e.Options.Tone)} {e.Options.Level}% · Độ sáng: {Backlight.Percent?.ToString() ?? "?"}% · Tự chạy: {Program.StartupEnabled}\r\n{e.LastLidSignal} · Đăng ký cảm biến: {power.Registered} · Chờ màn hình: {e.AwaitDisplay}"
             + $"\r\nCửa sổ nghỉ: {reminder?.IsVisible == true} · {reminder?.ActualWidth ?? 0:0} × {reminder?.ActualHeight ?? 0:0} DIP"
             + $"\r\nBộ nhớ tiến trình · Working set {process.WorkingSet64 / mib:F1} MiB · Private bytes {process.PrivateMemorySize64 / mib:F1} MiB";

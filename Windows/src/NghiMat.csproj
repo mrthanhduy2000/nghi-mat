@@ -11,7 +11,7 @@
 <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
 <ApplicationManifest>app.manifest</ApplicationManifest>
 <ApplicationIcon>NghiMat.ico</ApplicationIcon>
-<Version>6.2.0</Version><Product>Nghỉ Mắt</Product>
+<Version>6.3.0</Version><Product>Nghỉ Mắt</Product>
 <AssemblyTitle>Nghỉ Mắt</AssemblyTitle>
 <Description>Nghỉ Mắt Windows</Description>
 <DebugType>embedded</DebugType>
