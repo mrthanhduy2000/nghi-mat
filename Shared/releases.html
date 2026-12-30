@@ -1,0 +1,50 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Nghỉ Mắt · Lịch sử đến bản @VERSION@</title>
+<style>
+:root{--bg:#f4f6f2;--card:#fff;--text:#132c2f;--soft:#526767;--line:#d5dfd8;--accent:#00685c;--hover:#e2f4eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1719;--card:#122427;--text:#f0f7f4;--soft:#b1c5c0;--line:#2b4142;--accent:#acead2;--hover:#213f3d}}
+*{box-sizing:border-box}body{margin:0 auto;color:var(--text);background:var(--bg);padding:30px 20px;max-width:1010px;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{border-radius:24px;padding:clamp(24px,4vw,48px);background:radial-gradient(ellipse at right bottom,#1b5251,#0c2026 69%);color:#f6faf6;position:relative;overflow:hidden;isolation:isolate}header:after{content:"";position:absolute;right:-45px;bottom:-92px;border:1px solid #a8f4d630;border-radius:50%;width:324px;height:324px;box-shadow:0 0 0 32px #b8ffdf08,0 0 0 66px #b8ffdf08,0 0 0 100px #b8ffdf08;z-index:-1}
+.brand{color:#b1efdc;display:flex;gap:12px;align-items:center;font-size:13px;font-weight:650;letter-spacing:3px}h1{font:500 clamp(35px,5vw,54px)/1.18 Georgia,serif;margin:28px 0 12px}
+header p{max-width:660px;color:#d7ede6;margin:0}h2{font-size:21px;line-height:1.3;font-weight:600;margin:7px 0 10px}
+.controls,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls{margin:24px 0 16px;justify-content:space-between}button,select,input{font:inherit;color:var(--text);border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 14px}button,select{cursor:pointer}button:hover,select:hover{background:var(--hover)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+input{min-width:0;flex:1}form{flex:1;max-width:490px}#count,small,footer,summary{font-size:14px;color:var(--soft)}#count{margin:0 0 12px}
+article{display:grid;grid-template-columns:115px auto;column-gap:26px;border-top:1px solid var(--line);padding:24px 16px;scroll-margin:16px}
+article:target,article.current{border-radius:18px;background:var(--card);border:1px solid var(--line)}article a{color:var(--accent);font-size:32px;line-height:1.3;font-weight:580;text-decoration:none;letter-spacing:-.6px}
+article a:hover{text-decoration:underline}article p{margin:0 0 10px}article small{display:block}article[hidden]{display:none}
+details{margin:25px 0 0;border:1px solid var(--line);border-radius:15px;padding:16px 20px}summary{color:var(--accent);cursor:pointer;font-weight:600}footer{margin-top:24px;padding:4px}footer a{color:var(--accent)}
+@media(max-width:600px){body{padding:14px}article{grid-template-columns:1fr;gap:7px;padding:18px 12px}article div:first-child{display:flex;align-items:center;gap:15px}h2{font-size:19px}.controls{align-items:stretch;flex-direction:column}}
+@media print{.controls,footer a,#count{display:none}article{break-inside:avoid}article[hidden]{display:grid}header,header p,.brand{background:none;color:var(--text)}body{padding:0;font-size:12pt}header{padding:8px}h1{margin:6pt 0}}
+</style></head>
+<body id="top">
+<header>
+<div class="brand"><svg width="33" height="25" viewBox="0 0 36 27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M1 14Q18 24 35 14M7 16A11 11 0 0 1 29 16M10 23Q18 26 26 23"/></svg>NGHỈ MẮT</div>
+<h1>Từ 0.1 đến @VERSION@</h1>
+<p>Phiên bản @VERSION@ dùng mã cài đặt <strong>@BUILD@</strong>. Đây là hai cách gọi của cùng một bản. Ứng dụng trên máy và nhật ký kỹ thuật vẫn hiển thị mã cài đặt.</p>
+</header>
+<details open><summary>Cách đọc các mốc</summary>
+<p>Những số ngắn dưới đây được quy đổi theo thứ tự các mốc Mac có tài liệu. Mốc đầu là 0.1. Sau 0.9 là 1.0, sau 1.9 là 2.0. Mã gốc đi kèm giúp đối chiếu khi kiểm tra hoặc chuyển dữ liệu.</p>
+<p>Trước mốc 0.1, bản Mac chưa rõ số đã nhắc mỗi 20 phút, hướng dẫn nhìn xa và nhắm mắt, lưu nhật ký và xuất CSV. Nhánh Windows v1–v3.1 bổ sung lịch nhiều mức, nghỉ trưa, bảng nhanh, chủ đề, chuông và kiểm tra cảm biến.</p></details>
+<div class="controls"><form role="search"><input type="search" id="q" aria-label="Tìm theo số phiên bản hoặc tính năng" placeholder="Tìm phiên bản, khóa máy, lịch sử…" autocomplete="off"><button type="reset">Xóa lọc</button></form>
+<select id="sort" aria-label="Thứ tự phiên bản"><option value="new">Mới nhất trước</option><option value="old">Từ bản đầu tiên</option></select></div>
+<p id="count" aria-live="polite"></p><main>@CARDS@</main>
+<footer>Đối chiếu theo hướng dẫn, trao đổi nâng cấp và kết quả kiểm thử trong dự án. Chỉ các mốc có tài liệu được liệt kê. <a href="#top">Về đầu trang ↑</a></footer>
+<script>
+const q=document.querySelector('#q'),sort=document.querySelector('#sort'),list=document.querySelector('main');
+const cards=Array.from(list.children), normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d');
+function update(){
+ const find=normal(q.value.trim()), order=sort.value==='old'?[...cards].reverse():cards;
+ let total=0;
+ for(const item of order){
+  item.hidden=!normal(item.textContent).includes(find);
+  if(!item.hidden)total++;
+  list.appendChild(item)
+ }
+ document.querySelector('#count').textContent=total?total+' / '+cards.length+' phiên bản':'Chưa thấy mốc phù hợp. Hãy thử một từ ngắn hơn.';
+}
+q.form.onsubmit=e=>e.preventDefault();q.form.onreset=e=>{e.preventDefault();q.value='';update();q.focus()};q.oninput=sort.onchange=update;update();
+</script>
+</body></html>

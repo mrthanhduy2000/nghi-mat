@@ -1,0 +1,649 @@
+PASS Lịch bình thường
+PASS Phiên làm việc (phút)
+PASS Tổng nghỉ ngắn (giây)
+PASS Mốc nghỉ vừa (phút)
+PASS Nghỉ vừa (phút)
+PASS Mốc nghỉ dài (phút)
+PASS Nghỉ dài (phút)
+PASS Báo trước (giây)
+PASS Nhắm mắt trong nghỉ ngắn (giây)
+PASS Từ chối ô 1 = +2
+PASS Từ chối ô 2 = 1.5
+PASS Từ chối ô 3 = 61
+PASS Từ chối ô 5 = 60
+PASS Từ chối ô 4 = 15
+PASS Từ chối ô 8 = 30
+PASS Từ chối ô 1 = 0001
+PASS Từ chối ô 7 = 
+PASS Lịch Mac cũ
+PASS Lịch cũ tùy chỉnh
+PASS Mốc 20
+PASS Nghỉ 30 giây
+PASS Một chuông khi thu gọn
+PASS Mốc 40
+PASS Nghỉ 30 giây
+PASS Một chuông khi thu gọn
+PASS Mốc 60
+PASS Hoãn giữ mốc
+PASS Nghỉ 300 giây
+PASS Một chuông khi thu gọn
+PASS Mốc 80
+PASS Nghỉ 30 giây
+PASS Một chuông khi thu gọn
+PASS Mốc 100
+PASS Nghỉ 30 giây
+PASS Một chuông khi thu gọn
+PASS Mốc 120
+PASS Hoãn giữ mốc
+PASS Nghỉ 900 giây
+PASS Một chuông khi thu gọn
+PASS Mốc 140
+PASS Nghỉ 30 giây
+PASS Một chuông khi thu gọn
+PASS Bảy phiên đủ, hai đoạn hoãn chỉ tính thời gian
+PASS Nghỉ trưa và chốt đoạn
+PASS Nghỉ ngay
+PASS Tạm dừng và mở lại
+PASS Thử hai vòng khi dừng
+PASS Ngủ khi dừng
+PASS Đổi lịch
+PASS Không phát giữa hai pha
+PASS Chờ thủ công sau mất tín hiệu và mở lại
+PASS Ngủ xóa chờ cũ
+PASS Đổi ngày
+PASS Chia thời gian qua nửa đêm
+PASS CSV BOM CRLF
+PASS Mốc dài không xóa tiến độ
+PASS Tắt chuông
+PASS Khôi phục hoãn đang dừng, không chuyển thành phiên làm việc
+PASS Cập nhật qua pha nhắm mắt
+PASS Từ chối phiên tương lai hoặc hết hạn
+PASS Chuyển phiên đúng một lần
+PASS Không ghi trùng checkpoint
+PASS Ghi lỗi giữ nguyên lịch
+PASS Giữ dữ liệu hỏng
+PASS Chờ xác minh mở
+PASS Một mẫu mở ổn định
+PASS Gập ngay hủy mở
+PASS Màn ngoài không chứng minh mở
+PASS Dự phòng sau 12 giây
+PASS Phiên ban đầu sẵn sàng
+PASS Bỏ qua tín hiệu mở trong khi ngủ
+PASS Nhận tín hiệu thức
+PASS Loại mẫu mở cũ và chờ đủ 12 giây
+PASS Không suy đoán mở từ màn hình ngoài
+PASS Dự phòng bằng màn hình tích hợp ổn định
+PASS Gập lại khi đang xác minh
+PASS Một tín hiệu mở, sau đó chờ màn hình ổn định
+PASS Thức nền chưa được đếm
+PASS Màn hình tối hoặc phiên khóa
+PASS Mở khóa xong mới bắt đầu
+PASS Không lặp báo thức
+PASS Không dùng dự phòng sau tín hiệu đóng mới
+PASS Hai giờ ngủ không cộng vào lịch sử
+PASS Tín hiệu trùng không đặt lại báo 5 giây
+PASS Sau khi thức trở về 1/6 và giữ lịch sử ngày
+PASS Ngủ sát cuối lượt nghỉ không phát âm
+PASS Tắt báo mở máy vẫn đếm đủ phiên
+PASS Bảng nhanh nằm dưới menu và trong màn hình 1470.0
+PASS Bảng nghỉ giữa phiên nằm trong vùng làm việc
+PASS Căn giữa báo mở máy trên màn hình 1470.0
+PASS Căn giữa nhắc nghỉ trên màn hình 1470.0
+PASS Bảng nhanh nằm dưới menu và trong màn hình 1920.0
+PASS Bảng nghỉ giữa phiên nằm trong vùng làm việc
+PASS Căn giữa báo mở máy trên màn hình 1920.0
+PASS Căn giữa nhắc nghỉ trên màn hình 1920.0
+PASS Bảng nhanh nằm dưới menu và trong màn hình 800.0
+PASS Bảng nghỉ giữa phiên nằm trong vùng làm việc
+PASS Căn giữa báo mở máy trên màn hình 800.0
+PASS Căn giữa nhắc nghỉ trên màn hình 800.0
+PASS Pha màu theo giờ
+PASS Pha màu 10/55/100
+PASS Mist WAV mono PCM 16 bit 44.1 kHz
+PASS Wood WAV mono PCM 16 bit 44.1 kHz
+PASS Bell WAV mono PCM 16 bit 44.1 kHz
+PASS Start WAV mono PCM 16 bit 44.1 kHz
+PASS Không tự tạo thời điểm đọc nắp máy
+PASS Đọc nắp máy độc lập với đồng hồ và giao diện cài đặt
+PASS Đếm 60 giây không làm mới cả cửa sổ
+PASS Biểu đồ trực tiếp khớp kết quả tính lại cho 7 cột
+PASS Biểu đồ trực tiếp khớp kết quả tính lại cho 12 cột
+PASS Biểu đồ trống không tự tạo lịch sử
+PASS Đổi giai đoạn vẫn làm mới toàn bộ trạng thái
+PASS Mist · dạng sóng đúng tỷ lệ
+PASS Wood · dạng sóng đúng tỷ lệ
+PASS Bell · dạng sóng đúng tỷ lệ
+PASS Start · dạng sóng đúng tỷ lệ
+PASS Bỏ qua WAV bị hỏng hoặc sai định dạng
+PASS Bỏ qua WAV bị hỏng hoặc sai định dạng
+PASS Bỏ qua WAV bị hỏng hoặc sai định dạng
+PASS Bỏ qua WAV bị hỏng hoặc sai định dạng
+PASS Tùy chọn cũ thiếu trường vẫn giữ giá trị riêng
+PASS Nhận số dư phiên từ JSON bản 3.1.1 không có trường hoãn
+PASS Kiểm tra đúng số trường khi nhập lịch
+PASS Hai khoảng lịch sử
+PASS Phân biệt ngày chưa đo với ngày chưa có lượt nghỉ
+PASS Ngày sắp từ cũ đến mới
+PASS Biểu đồ có phần đang đếm
+PASS Hoãn không cắt ngắn phiên làm việc
+PASS Từ chối hẹn giờ ngoài danh sách
+PASS Dừng 15 phút, hiện giờ tiếp tục
+PASS Chốt đoạn không cộng trùng
+PASS Mở lại còn đúng hẹn giờ và số dư
+PASS Không chạy sớm
+PASS Đúng hạn xóa hẹn giờ, không tính thời gian dừng
+PASS Tiếp tục đúng số dư
+PASS Đổi hạn đang dừng
+PASS Chuyển sang dừng vô thời hạn
+PASS Tiếp tục sớm hủy hẹn
+PASS Quá hạn khi ngủ vẫn chờ màn hình
+PASS Thức sau hạn bắt đầu đủ phiên, không báo bù
+PASS Mở lại sau hạn tự thoát tạm dừng
+PASS Đếm lại xóa hẹn giờ
+PASS Không hẹn giờ trong lúc nghỉ
+PASS Chưa ghi khi chuyển bước
+PASS Ghi một lần sau cả hai bước và giữ qua lần mở
+PASS Không ghi thêm trong lúc chờ
+PASS Bắt đầu trực tiếp từ bảng nhanh
+PASS Bấm lần nữa không đặt lại phiên
+PASS Không tính lượt bị hủy hoặc ngủ giữa chừng
+PASS Không tính lượt thử
+PASS Phân loại bốn kiểu nghỉ cả khi thu gọn
+PASS CSV bổ sung số lượt và từng loại
+PASS CSV để trống lượt nghỉ chưa được ghi ở bản cũ
+PASS Hết nghỉ lúc cập nhật vẫn chờ thủ công và chỉ tính một lần
+PASS Giữ báo trước qua nâng cấp
+PASS Giữ số dư và loại nghỉ khi hoãn qua nâng cấp
+PASS Kết thúc hoãn đã khôi phục không cộng phiên đủ
+PASS Hiển thị tổng nhiều ngày không quay về 0 sau 24 giờ
+PASS Bỏ tiến độ không chia hết cho phiên
+PASS Chu kỳ mặc định có sáu phiên, nghỉ vừa ở phiên ba và nghỉ dài ở phiên sáu
+PASS Cấu hình cũ mặc định hiện số phiên
+PASS Ẩn số phiên không đổi tiến độ
+PASS Đang làm phiên 1/6
+PASS Báo trước giữ phiên 1/6
+PASS Nghỉ đúng mốc 1/6
+PASS Đang làm phiên 2/6
+PASS Báo trước giữ phiên 2/6
+PASS Nghỉ đúng mốc 2/6
+PASS Đang làm phiên 3/6
+PASS Báo trước giữ phiên 3/6
+PASS Hoãn qua cập nhật vẫn ở phiên 3/6
+PASS Hết hoãn không tăng số phiên
+PASS Nghỉ đúng mốc 3/6
+PASS Đang làm phiên 4/6
+PASS Báo trước giữ phiên 4/6
+PASS Nghỉ đúng mốc 4/6
+PASS Đang làm phiên 5/6
+PASS Báo trước giữ phiên 5/6
+PASS Nghỉ đúng mốc 5/6
+PASS Đang làm phiên 6/6
+PASS Báo trước giữ phiên 6/6
+PASS Nghỉ đúng mốc 6/6
+PASS Qua nghỉ dài chỉ lặp số phiên, vẫn giữ phút tích lũy trong ngày
+PASS Mất tín hiệu ngắn giữ số dư và không tính thời gian vắng
+PASS Gập nắp đặt lại chu kỳ, giữ đủ sáu phiên trong ngày
+PASS Nghỉ sớm không gắn nhãn phiên vừa hoàn tất
+PASS Nghỉ trưa nằm ngoài chu kỳ
+PASS Lượt thử ẩn số phiên ở pha work
+PASS Lượt thử ẩn số phiên ở pha notice
+PASS Lượt thử ẩn số phiên ở pha rest
+PASS Nghỉ sớm, nghỉ trưa và thử đều không tăng số phiên
+PASS Sang ngày quay về 1/6
+PASS Áp dụng lịch nghỉ hai bước
+PASS Nhìn xa giữ số phiên
+PASS Nhắm mắt giữ cùng số phiên
+PASS Mở lại khi chờ hiển thị phiên tiếp theo
+PASS Bắt đầu thủ công không nhảy thêm một phiên
+PASS Đổi lịch đặt lại cả tử số và mẫu số
+PASS Bản đồ nghỉ đúng ở chu kỳ tùy chỉnh thứ 1
+PASS Đúng mốc tùy chỉnh 15 phút
+PASS Đúng mốc tùy chỉnh 30 phút
+PASS Đúng mốc tùy chỉnh 45 phút
+PASS Đúng mốc tùy chỉnh 60 phút
+PASS Bản đồ nghỉ đúng ở chu kỳ tùy chỉnh thứ 2
+PASS Đúng mốc tùy chỉnh 75 phút
+PASS Đúng mốc tùy chỉnh 90 phút
+PASS Đúng mốc tùy chỉnh 105 phút
+PASS Đúng mốc tùy chỉnh 120 phút
+PASS Bản đồ nghỉ đúng ở chu kỳ tùy chỉnh thứ 3
+PASS Đúng mốc tùy chỉnh 135 phút
+PASS Đúng mốc tùy chỉnh 150 phút
+PASS Đúng mốc tùy chỉnh 165 phút
+PASS Đúng mốc tùy chỉnh 180 phút
+PASS Thanh menu khớp bảng nhanh lúc 19:38
+PASS Phân biệt nghỉ kế tiếp và mốc dài
+PASS VoiceOver đọc cả phút lẫn giây
+PASS Hôm nay tính cả đoạn đang chạy, chỉ đếm phiên đủ
+PASS Hẹn giờ giữ số phiên
+PASS Làm tròn phần còn lại của phiên
+PASS Không tính báo trước vào phút làm việc
+PASS Hoãn không cộng thêm vào mốc dài
+PASS Chờ thủ công hiển thị đúng phiên tiếp theo
+PASS Vạch cuối báo nghỉ dài
+PASS Nghỉ trưa không hiện vạch sáu phiên
+PASS Không mở lại cửa sổ nghỉ khi tạm dừng
+PASS Mở lại cửa sổ sau khi tiếp tục
+PASS Ẩn nhãn cũng ẩn dấu phân cách
+PASS Bảng khớp kích thước thiết kế
+PASS Nâng cấp cài đặt cũ giữ nguyên chủ đề và tùy chọn khóa
+PASS Nâng cấp giữ vòng đếm mảnh làm mặc định
+PASS Chỉ hiện số được lưu mà không khởi động lại đồng hồ
+PASS Hiện lại vòng đếm không đổi kích thước bảng
+PASS Ảnh ngày 360 px đúng cỡ và dùng chung khi hiển thị
+PASS Ảnh đêm 360 px đúng cỡ và dùng chung khi hiển thị
+PASS Ảnh ngày 912 px đúng cỡ và dùng chung khi hiển thị
+PASS Ảnh đêm 912 px đúng cỡ và dùng chung khi hiển thị
+PASS Ảnh ngày 1536 px đúng cỡ và dùng chung khi hiển thị
+PASS Ảnh đêm 1536 px đúng cỡ và dùng chung khi hiển thị
+PASS Ghi và đọc lại chế độ thu gọn cùng cài đặt hiện tại
+PASS Đổi kích thước giữ nguyên phiên và không phát lại khi đổi âm lượng
+PASS Đổi giao diện không tự phát thử âm báo
+PASS Khôi phục bảng đầy đủ
+PASS Giờ nhắc trỏ đúng lượt nghỉ giữa phiên
+PASS Cuối phiên dự báo giờ báo trước, không gộp thời gian nghỉ
+PASS Vòng đo tới mốc nghỉ và vạch đo cả phiên 20 phút
+PASS Nửa đầu nhắc đúng nghỉ giữa phiên
+PASS Khi tạm dừng không dự đoán giờ nhắc
+PASS Tạm dừng giữ kim tại mốc hiện tại
+PASS Nghỉ giữa phiên không tăng tiến độ làm việc
+PASS Sang nửa sau, vòng mới hiển thị mốc nghỉ vừa
+PASS Nửa sau còn hai phút, phiên đã xong 90%
+PASS Báo trước có vòng riêng, vạch làm việc đầy
+PASS Hoãn giữ đúng phiên đã xong
+PASS Vạch giữ nguyên trong khi nghỉ vừa
+PASS Chờ thủ công không vẽ phiên kế tiếp đã đầy
+PASS Hai mép màn hình 1366 pt · thu gọn
+PASS Hai mép màn hình 800 pt · thu gọn
+PASS Hai mép màn hình 1024 pt · thu gọn
+PASS Hai mép màn hình 1366 pt · đầy đủ
+PASS Hai mép màn hình 800 pt · đầy đủ
+PASS Hai mép màn hình 1024 pt · đầy đủ
+PASS Dạng sóng Sương mai lấy từ tệp âm thực tế
+PASS Dạng sóng Mộc lấy từ tệp âm thực tế
+PASS Dạng sóng Ngân dài lấy từ tệp âm thực tế
+PASS Di chuyển 4.0 không phát bù nhắc giữa phiên
+PASS Chế độ Bình thường tồn tại sau khi mở lại
+PASS Giữ lịch tùy chỉnh của bản cũ
+PASS Kiểm tra tham số giữa phiên
+PASS Cài mới bắt đầu 10 phút đầu, có nhắc giữa phiên
+PASS Đang phục hồi · 1/6 bắt đầu đúng số phiên
+PASS Đang phục hồi · 1/6 dừng ở nửa phiên
+PASS Đang phục hồi · 1/6 tự tiếp tục cùng phiên
+PASS Đang phục hồi · 1/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Đang phục hồi · 1/6 chỉ một lượt nghỉ cuối phiên
+PASS Đang phục hồi · 1/6 vẫn chờ Enter cuối phiên
+PASS Đang phục hồi · 2/6 bắt đầu đúng số phiên
+PASS Đang phục hồi · 2/6 dừng ở nửa phiên
+PASS Đang phục hồi · 2/6 tự tiếp tục cùng phiên
+PASS Đang phục hồi · 2/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Đang phục hồi · 2/6 chỉ một lượt nghỉ cuối phiên
+PASS Đang phục hồi · 2/6 vẫn chờ Enter cuối phiên
+PASS Đang phục hồi · 3/6 bắt đầu đúng số phiên
+PASS Đang phục hồi · 3/6 dừng ở nửa phiên
+PASS Đang phục hồi · 3/6 tự tiếp tục cùng phiên
+PASS Đang phục hồi · 3/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Đang phục hồi · 3/6 chỉ một lượt nghỉ cuối phiên
+PASS Đang phục hồi · 3/6 vẫn chờ Enter cuối phiên
+PASS Đang phục hồi · 4/6 bắt đầu đúng số phiên
+PASS Đang phục hồi · 4/6 dừng ở nửa phiên
+PASS Đang phục hồi · 4/6 tự tiếp tục cùng phiên
+PASS Đang phục hồi · 4/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Đang phục hồi · 4/6 chỉ một lượt nghỉ cuối phiên
+PASS Đang phục hồi · 4/6 vẫn chờ Enter cuối phiên
+PASS Đang phục hồi · 5/6 bắt đầu đúng số phiên
+PASS Đang phục hồi · 5/6 dừng ở nửa phiên
+PASS Đang phục hồi · 5/6 tự tiếp tục cùng phiên
+PASS Đang phục hồi · 5/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Đang phục hồi · 5/6 chỉ một lượt nghỉ cuối phiên
+PASS Đang phục hồi · 5/6 vẫn chờ Enter cuối phiên
+PASS Đang phục hồi · 6/6 bắt đầu đúng số phiên
+PASS Đang phục hồi · 6/6 dừng ở nửa phiên
+PASS Đang phục hồi · 6/6 tự tiếp tục cùng phiên
+PASS Đang phục hồi · 6/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Đang phục hồi · 6/6 chỉ một lượt nghỉ cuối phiên
+PASS Đang phục hồi · 6/6 vẫn chờ Enter cuối phiên
+PASS Đang phục hồi đúng tổng giờ làm, tổng nghỉ và lịch sử sau mở lại
+PASS Cài mới bắt đầu 10 phút đầu, có nhắc giữa phiên
+PASS Đổi chế độ Bình thường
+PASS Bình thường · 1/6 bắt đầu đúng số phiên
+PASS Bình thường · 1/6 không ngắt giữa phiên
+PASS Bình thường · 1/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Bình thường · 1/6 chỉ một lượt nghỉ cuối phiên
+PASS Bình thường · 1/6 vẫn chờ Enter cuối phiên
+PASS Bình thường · 2/6 bắt đầu đúng số phiên
+PASS Bình thường · 2/6 không ngắt giữa phiên
+PASS Bình thường · 2/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Bình thường · 2/6 chỉ một lượt nghỉ cuối phiên
+PASS Bình thường · 2/6 vẫn chờ Enter cuối phiên
+PASS Bình thường · 3/6 bắt đầu đúng số phiên
+PASS Bình thường · 3/6 không ngắt giữa phiên
+PASS Bình thường · 3/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Bình thường · 3/6 chỉ một lượt nghỉ cuối phiên
+PASS Bình thường · 3/6 vẫn chờ Enter cuối phiên
+PASS Bình thường · 4/6 bắt đầu đúng số phiên
+PASS Bình thường · 4/6 không ngắt giữa phiên
+PASS Bình thường · 4/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Bình thường · 4/6 chỉ một lượt nghỉ cuối phiên
+PASS Bình thường · 4/6 vẫn chờ Enter cuối phiên
+PASS Bình thường · 5/6 bắt đầu đúng số phiên
+PASS Bình thường · 5/6 không ngắt giữa phiên
+PASS Bình thường · 5/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Bình thường · 5/6 chỉ một lượt nghỉ cuối phiên
+PASS Bình thường · 5/6 vẫn chờ Enter cuối phiên
+PASS Bình thường · 6/6 bắt đầu đúng số phiên
+PASS Bình thường · 6/6 không ngắt giữa phiên
+PASS Bình thường · 6/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Bình thường · 6/6 chỉ một lượt nghỉ cuối phiên
+PASS Bình thường · 6/6 vẫn chờ Enter cuối phiên
+PASS Bình thường đúng tổng giờ làm, tổng nghỉ và lịch sử sau mở lại
+PASS Cài mới bắt đầu 10 phút đầu, có nhắc giữa phiên
+PASS Đổi chế độ Khô mắt nhiều
+PASS Khô mắt nhiều · 1/6 bắt đầu đúng số phiên
+PASS Khô mắt nhiều · 1/6 dừng ở nửa phiên
+PASS Khô mắt nhiều · 1/6 tự tiếp tục cùng phiên
+PASS Khô mắt nhiều · 1/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Khô mắt nhiều · 1/6 chỉ một lượt nghỉ cuối phiên
+PASS Khô mắt nhiều · 1/6 vẫn chờ Enter cuối phiên
+PASS Khô mắt nhiều · 2/6 bắt đầu đúng số phiên
+PASS Khô mắt nhiều · 2/6 dừng ở nửa phiên
+PASS Khô mắt nhiều · 2/6 tự tiếp tục cùng phiên
+PASS Khô mắt nhiều · 2/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Khô mắt nhiều · 2/6 chỉ một lượt nghỉ cuối phiên
+PASS Khô mắt nhiều · 2/6 vẫn chờ Enter cuối phiên
+PASS Khô mắt nhiều · 3/6 bắt đầu đúng số phiên
+PASS Khô mắt nhiều · 3/6 dừng ở nửa phiên
+PASS Khô mắt nhiều · 3/6 tự tiếp tục cùng phiên
+PASS Khô mắt nhiều · 3/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Khô mắt nhiều · 3/6 chỉ một lượt nghỉ cuối phiên
+PASS Khô mắt nhiều · 3/6 vẫn chờ Enter cuối phiên
+PASS Khô mắt nhiều · 4/6 bắt đầu đúng số phiên
+PASS Khô mắt nhiều · 4/6 dừng ở nửa phiên
+PASS Khô mắt nhiều · 4/6 tự tiếp tục cùng phiên
+PASS Khô mắt nhiều · 4/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Khô mắt nhiều · 4/6 chỉ một lượt nghỉ cuối phiên
+PASS Khô mắt nhiều · 4/6 vẫn chờ Enter cuối phiên
+PASS Khô mắt nhiều · 5/6 bắt đầu đúng số phiên
+PASS Khô mắt nhiều · 5/6 dừng ở nửa phiên
+PASS Khô mắt nhiều · 5/6 tự tiếp tục cùng phiên
+PASS Khô mắt nhiều · 5/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Khô mắt nhiều · 5/6 chỉ một lượt nghỉ cuối phiên
+PASS Khô mắt nhiều · 5/6 vẫn chờ Enter cuối phiên
+PASS Khô mắt nhiều · 6/6 bắt đầu đúng số phiên
+PASS Khô mắt nhiều · 6/6 dừng ở nửa phiên
+PASS Khô mắt nhiều · 6/6 tự tiếp tục cùng phiên
+PASS Khô mắt nhiều · 6/6 không tính giờ nghỉ vào thời gian làm việc
+PASS Khô mắt nhiều · 6/6 chỉ một lượt nghỉ cuối phiên
+PASS Khô mắt nhiều · 6/6 vẫn chờ Enter cuối phiên
+PASS Khô mắt nhiều đúng tổng giờ làm, tổng nghỉ và lịch sử sau mở lại
+PASS Gập/mở từ work đặt lại 1/6, giữ lịch sử, không cộng nghỉ giả
+PASS Gập/mở từ wait đặt lại 1/6, giữ lịch sử, không cộng nghỉ giả
+PASS Gập/mở từ pause đặt lại 1/6, giữ lịch sử, không cộng nghỉ giả
+PASS Gập/mở từ midpoint đặt lại 1/6, giữ lịch sử, không cộng nghỉ giả
+PASS Gập/mở từ notice đặt lại 1/6, giữ lịch sử, không cộng nghỉ giả
+PASS Gập/mở từ rest đặt lại 1/6, giữ lịch sử, không cộng nghỉ giả
+PASS Gập/mở từ delay đặt lại 1/6, giữ lịch sử, không cộng nghỉ giả
+PASS Gập/mở từ lock đặt lại 1/6, giữ lịch sử, không cộng nghỉ giả
+PASS Nhịp trễ không tính lố thời gian làm
+PASS Mất tín hiệu ngắn giữ đúng điểm nghỉ giữa phiên
+PASS Chuyển phiên khi nâng cấp giữa lượt nghỉ
+PASS Bỏ qua giữa phiên không cộng lượt nghỉ
+PASS Tiếp tục nửa sau không nhắc trùng
+PASS Qua hết nghỉ giữa phiên khi cập nhật không hoàn thành nhầm phiên
+PASS Đọc số lượt nghỉ 4.0 chưa có mục nghỉ giữa phiên
+PASS workspace tái hiện đúng 4/6 · Ⅱ Hoãn 02:59
+PASS Đổi màn hình và mất tín hiệu phiên không xóa tiến độ
+PASS workspace nhận màn hình tắt đúng một lần, xóa lượt hoãn
+PASS workspace mở lại và khởi động lại đều là 1/6 · Ⅱ 10:00
+PASS workspace không thay đổi lịch sử làm và nghỉ
+PASS workspace tiếp tục từ đầu nửa phiên thứ nhất
+PASS away-first tái hiện đúng 4/6 · Ⅱ Hoãn 02:59
+PASS Đổi màn hình và mất tín hiệu phiên không xóa tiến độ
+PASS away-first nhận màn hình tắt đúng một lần, xóa lượt hoãn
+PASS away-first mở lại và khởi động lại đều là 1/6 · Ⅱ 10:00
+PASS away-first không thay đổi lịch sử làm và nghỉ
+PASS away-first tiếp tục từ đầu nửa phiên thứ nhất
+PASS hardware tái hiện đúng 4/6 · Ⅱ Hoãn 02:59
+PASS Đổi màn hình và mất tín hiệu phiên không xóa tiến độ
+PASS hardware nhận màn hình tắt đúng một lần, xóa lượt hoãn
+PASS hardware mở lại và khởi động lại đều là 1/6 · Ⅱ 10:00
+PASS hardware không thay đổi lịch sử làm và nghỉ
+PASS hardware tiếp tục từ đầu nửa phiên thứ nhất
+PASS Giữ hẹn giờ khi tắt màn hình và không đếm khi màn hình tắt
+PASS Mở sau giờ hẹn bắt đầu đúng 1/6
+PASS Đang làm việc và chỉ tắt màn hình ngắn vẫn giữ số phiên
+PASS Lệnh về phiên 1 giữ trạng thái dừng
+PASS Một tín hiệu đơn lẻ khi làm giữ tiến độ
+PASS Gập nhanh khi làm · vắng trước true · đặt lại true
+PASS Một tín hiệu đơn lẻ khi làm giữ tiến độ
+PASS Gập nhanh khi làm · vắng trước true · đặt lại false
+PASS Một tín hiệu đơn lẻ khi làm giữ tiến độ
+PASS Gập nhanh khi làm · vắng trước false · đặt lại true
+PASS Một tín hiệu đơn lẻ khi làm giữ tiến độ
+PASS Gập nhanh khi làm · vắng trước false · đặt lại false
+PASS Nâng cấp 4.1.0 chỉ sửa lượt tắt màn hình sau thời điểm tạm dừng · 1/6
+PASS Nâng cấp 4.1.0 chỉ sửa lượt tắt màn hình sau thời điểm tạm dừng · 5/6
+PASS notification · Bước 1 của lượt nghỉ sau 4/6
+PASS notification · Khóa hủy lời nhắc và đặt 1/6 ngay cả khi màn hình sáng
+PASS notification · Không tính giờ vắng, phát chuông hay cộng lượt nghỉ sai
+PASS notification · Chờ màn hình và phiên sẵn sàng
+PASS notification · Mở khóa không hiện lại lượt nghỉ 4/6 hoặc đặt lại trùng
+PASS notification · Khởi động lại giữ lịch sử và mốc 1/6
+PASS dictionary · Bước 1 của lượt nghỉ sau 4/6
+PASS dictionary · Khóa hủy lời nhắc và đặt 1/6 ngay cả khi màn hình sáng
+PASS dictionary · Không tính giờ vắng, phát chuông hay cộng lượt nghỉ sai
+PASS dictionary · Chờ màn hình và phiên sẵn sàng
+PASS dictionary · Mở khóa không hiện lại lượt nghỉ 4/6 hoặc đặt lại trùng
+PASS dictionary · Khởi động lại giữ lịch sử và mốc 1/6
+PASS display-first · Bước 1 của lượt nghỉ sau 4/6
+PASS display-first · Khóa hủy lời nhắc và đặt 1/6 ngay cả khi màn hình sáng
+PASS display-first · Không tính giờ vắng, phát chuông hay cộng lượt nghỉ sai
+PASS display-first · Chờ màn hình và phiên sẵn sàng
+PASS display-first · Mở khóa không hiện lại lượt nghỉ 4/6 hoặc đặt lại trùng
+PASS display-first · Khởi động lại giữ lịch sử và mốc 1/6
+PASS lock-first · Bước 1 của lượt nghỉ sau 4/6
+PASS lock-first · Khóa hủy lời nhắc và đặt 1/6 ngay cả khi màn hình sáng
+PASS lock-first · Không tính giờ vắng, phát chuông hay cộng lượt nghỉ sai
+PASS lock-first · Chờ màn hình và phiên sẵn sàng
+PASS lock-first · Mở khóa không hiện lại lượt nghỉ 4/6 hoặc đặt lại trùng
+PASS lock-first · Khởi động lại giữ lịch sử và mốc 1/6
+PASS minimized · Bước 1 của lượt nghỉ sau 4/6
+PASS minimized · Khóa hủy lời nhắc và đặt 1/6 ngay cả khi màn hình sáng
+PASS minimized · Không tính giờ vắng, phát chuông hay cộng lượt nghỉ sai
+PASS minimized · Chờ màn hình và phiên sẵn sàng
+PASS minimized · Mở khóa không hiện lại lượt nghỉ 4/6 hoặc đặt lại trùng
+PASS minimized · Khởi động lại giữ lịch sử và mốc 1/6
+PASS Khóa rồi tắt màn hình và ngủ · work · Về phiên đầu đúng một lần
+PASS Khóa rồi tắt màn hình và ngủ · midpoint · Về phiên đầu đúng một lần
+PASS Khóa rồi tắt màn hình và ngủ · notice · Về phiên đầu đúng một lần
+PASS Khóa rồi tắt màn hình và ngủ · snooze · Về phiên đầu đúng một lần
+PASS Khóa rồi tắt màn hình và ngủ · paused · Về phiên đầu đúng một lần
+PASS Khóa rồi tắt màn hình và ngủ · timed · Về phiên đầu đúng một lần
+PASS Khóa rồi tắt màn hình và ngủ · preview · Về phiên đầu đúng một lần
+PASS Khóa rồi tắt màn hình và ngủ · long · Về phiên đầu đúng một lần
+PASS Khóa rồi tắt màn hình và ngủ · eyes · Về phiên đầu đúng một lần
+PASS Khóa rồi tắt màn hình và ngủ · wait · Về phiên đầu đúng một lần
+PASS Khóa rồi tắt màn hình và ngủ · lunch · Về phiên đầu đúng một lần
+PASS Mất tín hiệu phiên thoáng qua không phải khóa
+PASS Tắt tùy chọn khóa giữ nguyên giờ nghỉ và lưu lựa chọn
+PASS Khởi động lại khi vẫn đang khóa không ghi thêm lần đặt lại
+PASS Nhận được lần khóa độc lập tiếp theo
+PASS Bật ứng dụng khi khóa không cộng lượt nghỉ đã quá giờ · dữ liệu cũ false
+PASS Mở lại trong cùng lần khóa không xử lý hai lần · dữ liệu cũ false
+PASS Bật ứng dụng khi khóa không cộng lượt nghỉ đã quá giờ · dữ liệu cũ true
+PASS Mở lại trong cùng lần khóa không xử lý hai lần · dữ liệu cũ true
+PASS Nâng cấp phiên cũ · rest · Chỉ sửa khi lần khóa sau mốc vừa hoàn thành
+PASS Nâng cấp phiên cũ · pause · Chỉ sửa khi lần khóa sau mốc vừa hoàn thành
+PASS Nâng cấp phiên cũ · work · Chỉ sửa khi lần khóa sau mốc vừa hoàn thành
+PASS Nâng cấp phiên cũ · prior · Chỉ sửa khi lần khóa sau mốc vừa hoàn thành
+PASS Nâng cấp phiên cũ · opt-out · Chỉ sửa khi lần khóa sau mốc vừa hoàn thành
+PASS Nâng cấp phiên cũ · reset · Chỉ sửa khi lần khóa sau mốc vừa hoàn thành
+PASS Mặc định chỉ nhắc giữa phiên
+PASS Nhắc sau 5 phút và giữ số phiên
+PASS Hết nhắc sau 7 giây
+PASS Nhắc mỗi 10 phút
+PASS Tắt nhắc không ảnh hưởng đồng hồ
+PASS Lưu tùy chọn nhắc chớp mắt
+PASS Mất tín hiệu 179 giây giữ phiên 19 phút 59 giây
+PASS Hoàn tất đúng một lần khi kết nối lại
+PASS Mất tín hiệu ngắn giữ số dư hoãn
+PASS Mất tín hiệu ngắn giữ cả bước nghỉ
+PASS Sau 3 phút mất tín hiệu không bỏ phần nghỉ còn lại hoặc ghi lượt giả
+PASS Nghỉ qua ngày vẫn chỉ đúng phiên của hôm trước
+PASS Phiên đầu ngày mới về 1/6
+PASS Mẫu 15 phút vẫn có 6 phiên
+PASS Lịch lớn nhất dùng thanh liền và mẫu số chính xác
+PASS Thiếu dịch vụ không báo tự chạy
+PASS Đọc đúng dịch vụ đã bị vô hiệu hóa
+PASS Bật lại và xác minh dịch vụ
+PASS Không bật lại dịch vụ đang hoạt động
+PASS Báo khi không xác minh được dịch vụ
+PASS Ba lịch dùng chung Mac và Windows
+PASS Lịch chung · Đang phục hồi
+PASS Lịch chung · Bình thường
+PASS Lịch chung · Khô mắt nhiều
+PASS Thoát và mở lại · work giữ trạng thái, tiến độ và số đoạn
+PASS Thoát và mở lại · midpoint giữ trạng thái, tiến độ và số đoạn
+PASS Thoát và mở lại · second giữ trạng thái, tiến độ và số đoạn
+PASS Thoát và mở lại · notice giữ trạng thái, tiến độ và số đoạn
+PASS Hoãn ở 4/6 còn 02:59
+PASS Đếm lại không thể xóa lượt hoãn
+PASS Thoát và mở lại · delay giữ trạng thái, tiến độ và số đoạn
+PASS Hết hoãn giữ lượt nghỉ đang chờ, không cộng phiên
+PASS Thoát và mở lại · long giữ trạng thái, tiến độ và số đoạn
+PASS Thoát và mở lại khi dừng · work giữ trạng thái, tiến độ và số đoạn
+PASS Thoát và mở lại khi dừng · midpoint giữ trạng thái, tiến độ và số đoạn
+PASS Thoát và mở lại khi dừng · second giữ trạng thái, tiến độ và số đoạn
+PASS Thoát và mở lại khi dừng · notice giữ trạng thái, tiến độ và số đoạn
+PASS Hoãn ở 4/6 còn 02:59
+PASS Đếm lại không thể xóa lượt hoãn
+PASS Thoát và mở lại khi dừng · delay giữ trạng thái, tiến độ và số đoạn
+PASS Nhãn phân biệt hoãn và giờ làm
+PASS Hết hoãn giữ lượt nghỉ đang chờ, không cộng phiên
+PASS Thoát và mở lại khi dừng · long giữ trạng thái, tiến độ và số đoạn
+PASS Cập nhật · work giữ trạng thái, tiến độ và số đoạn
+PASS Cập nhật · midpoint giữ trạng thái, tiến độ và số đoạn
+PASS Cập nhật · second giữ trạng thái, tiến độ và số đoạn
+PASS Cập nhật · notice giữ trạng thái, tiến độ và số đoạn
+PASS Hoãn ở 4/6 còn 02:59
+PASS Đếm lại không thể xóa lượt hoãn
+PASS Cập nhật · delay giữ trạng thái, tiến độ và số đoạn
+PASS Hết hoãn giữ lượt nghỉ đang chờ, không cộng phiên
+PASS Cập nhật · long giữ trạng thái, tiến độ và số đoạn
+PASS Cập nhật khi dừng · work giữ trạng thái, tiến độ và số đoạn
+PASS Cập nhật khi dừng · midpoint giữ trạng thái, tiến độ và số đoạn
+PASS Cập nhật khi dừng · second giữ trạng thái, tiến độ và số đoạn
+PASS Cập nhật khi dừng · notice giữ trạng thái, tiến độ và số đoạn
+PASS Hoãn ở 4/6 còn 02:59
+PASS Đếm lại không thể xóa lượt hoãn
+PASS Cập nhật khi dừng · delay giữ trạng thái, tiến độ và số đoạn
+PASS Nhãn phân biệt hoãn và giờ làm
+PASS Hết hoãn giữ lượt nghỉ đang chờ, không cộng phiên
+PASS Cập nhật khi dừng · long giữ trạng thái, tiến độ và số đoạn
+PASS Cài 61 giây còn khoảng 11:59 nghỉ dài
+PASS Nghỉ hết lúc đóng ứng dụng không cộng trùng hoặc bỏ chờ thủ công
+PASS Tệp chuyển tiếp 4.1.1 quá một phút vẫn giữ thời gian nghỉ hợp lệ
+PASS Thiếu tín hiệu màn hình 181 giây không cắt lượt nghỉ dài
+PASS Không đếm lại giữa nghỉ dài
+PASS Chờ thủ công sau nghỉ dài
+PASS Chờ thủ công không báo còn 00:00
+PASS Cập nhật trạng thái dù cùng nhãn tạm dừng
+PASS Chuông trước kết thúc muộn không cắt chuông mới
+PASS Giải phóng bộ phát ngay sau khi chuông kết thúc
+PASS Giải phóng bộ phát khi không giải mã được chuông
+PASS Sau nghỉ giữa phiên, chỉ lưu và hiển thị nửa phiên còn lại · nghỉ đủ true
+PASS Sau nghỉ giữa phiên, chỉ lưu và hiển thị nửa phiên còn lại · nghỉ đủ false
+PASS Đồng nhất 10 giây chớp mắt
+PASS Đồng nhất 20 giây nhìn xa
+PASS Âm báo không xóa phản hồi nắp
+PASS Thoát thử giữ tạm dừng
+PASS Ngày mới không báo đủ phiên sau một giây
+PASS Nhập và xuất dữ liệu dùng chung trên Mac và Windows
+PASS Đúng giây cuối ở mốc uptime 32767.734317
+PASS Sang báo trước đúng một lần
+PASS Đúng giây cuối ở mốc uptime 524287.82903
+PASS Sang báo trước đúng một lần
+PASS Đúng giây cuối ở mốc uptime 16777215.38971
+PASS Sang báo trước đúng một lần
+PASS Giữ bản lỗi và trở lại đồng hồ hợp lệ
+PASS Lỗi ghi đồng hồ chính vẫn giữ tệp tạm và cảnh báo
+PASS Ưu tiên đồng hồ tạm mới hơn khi đồng hồ chính bị cũ
+PASS Chỉ bỏ bản tạm sau khi ghi lại đồng hồ chính
+PASS Tắt màn hình, đóng nắp và ngủ chỉ là một lần rời máy
+PASS Mở máy rồi gập lần nữa vẫn nhận sự kiện mới
+PASS Mở lại khi chưa xác nhận khóa giữ nguyên midpoint
+PASS Màn hình sẵn sàng chấm dứt trạng thái chờ · midpoint
+PASS Mở lại khi chưa xác nhận khóa giữ nguyên long
+PASS Màn hình sẵn sàng chấm dứt trạng thái chờ · long
+PASS Mở lại khi chưa xác nhận khóa giữ nguyên work
+PASS Màn hình sẵn sàng chấm dứt trạng thái chờ · work
+PASS Mở lại khi chưa xác nhận khóa giữ nguyên delay
+PASS Màn hình sẵn sàng chấm dứt trạng thái chờ · delay
+PASS Mở lại giữ thu gọn và tùy chọn đồng hồ nghỉ · dừng true
+PASS Mở lại lời nhắc ghi đúng trạng thái cửa sổ
+PASS Bấm nghỉ lặp không đặt lại bộ đếm
+PASS Mở lại giữ thu gọn và tùy chọn đồng hồ nghỉ · dừng false
+PASS Mở lại lời nhắc ghi đúng trạng thái cửa sổ
+PASS Bấm nghỉ lặp không đặt lại bộ đếm
+PASS Sang ngày giữ đủ phần nghỉ giữa phiên · mở lại false
+PASS Không ghi đủ phiên từ nửa phiên hôm trước · mở lại false
+PASS Sang ngày giữ đủ phần nghỉ giữa phiên · mở lại true
+PASS Không ghi đủ phiên từ nửa phiên hôm trước · mở lại true
+PASS Qua ngày trong lúc thử không sinh phiên đủ sau một giây
+PASS Mở lại giữ 2 giây còn lại của lời chào đã dừng
+PASS Gỡ bản ghi hỏng, giữ đoạn hợp lệ và ghép lịch sử phục hồi một lần
+PASS Bản ghi chính có ưu tiên khi trùng mốc
+PASS Giữ nguyên nội dung lịch sử lỗi trước khi sửa
+PASS Mở lại không nhân đôi nhật ký và bản sao
+PASS Dùng lại bản sao nếu nội dung lỗi không đổi
+PASS Không đưa dữ liệu phục hồi cũ vào lịch sử chính hợp lệ
+PASS Đọc tệp dự phòng khi lịch sử chính hỏng cú pháp
+PASS Không ghi đè nguồn không đọc được
+PASS Ngừng ghi lịch sử nếu cả hai nguồn đều không đọc được
+PASS M08 · Thiếu lịch sử chính vẫn đọc được tệp phục hồi
+PASS M08 · Không ghép tệp cũ vào mảng rỗng hợp lệ
+PASS M08 · Mốc trùng chỉ cộng một lần
+PASS M08 · Không khôi phục nhầm tệp phụ cũ chỉ vì lịch sử chính có mốc lặp
+PASS M08 · Tách hàng hoàn chỉnh trước phần JSON bị cắt kể cả dấu ngoặc trong chuỗi
+PASS M08 · Giữ tệp gốc khi cứu JSON bị cắt
+PASS M03 · Hai lần ghi lỗi sinh hai tệp chờ độc lập và cảnh báo
+PASS M03 · Đoạn chờ ưu tiên hơn điểm lưu dang dở cùng mốc
+PASS M03 · Khôi phục đủ 140 giây sau hai lỗi ghi và mở lại
+PASS M03 · Chỉ xóa tệp chờ sau khi giao dịch đã hoàn tất
+PASS M03 · Ngắt sau khi lưu trước khi dọn tệp chờ không nhân đôi
+PASS M12 · Chuyển một lần rồi ghi tăng thêm, giữ nguyên bản cũ
+PASS M12 · Hai cách tổng hợp khớp khi qua ngày hoặc chạm nửa đêm
+PASS Đồng hồ lùi sau nhập lịch sử tránh cả dãy mốc trùng
+PASS Nhãn trùng và nhãn Unicode tương đương đều giữ nguyên từng byte khi mở lại
+PASS Ghi thêm đoạn sau khi giải phóng bộ nhớ đệm lịch sử
+PASS Giữ đúng mốc tự do khi mở lại, ghi liên tiếp hoặc chỉnh giờ lùi
+PASS Phiên kết thúc đúng 00:00 thuộc ngày chứa mili giây cuối cùng như trên Windows
+PASS Khóa ngày dùng dương lịch địa phương thống nhất trên hai hệ điều hành
+PASS Nhập tệp JSON giữ đoạn làm việc, lượt nghỉ và số lần hoãn
+PASS Nhập lại không cộng trùng thống kê
+PASS Bỏ đoạn nhập phủ lên nhiều đoạn đang có
+PASS Bỏ đoạn nhập chồng lên phần đồng hồ đang chạy
+PASS Không ghi tệp chờ cho dữ liệu sai
+PASS Từ chối ngày không tồn tại
+PASS Từ chối nhật ký thao tác trong tương lai
+PASS Chuyển tệp cũ không suy diễn lịch sử nghỉ
+PASS Tiếp tục lần nhập bị gián đoạn đúng một lần
+PASS Biểu đồ 12 tháng tách năm và giữ lượt hoãn và nghỉ
+PASS Xuất CSV có số lần hoãn, bỏ qua và gián đoạn
+PASS Hai kho khớp phần đầu vẫn phục hồi đúng đoạn thiếu ở giữa hoặc cuối
+PASS Hai kho khớp phần đầu vẫn phục hồi đúng đoạn thiếu ở giữa hoặc cuối
+PASS Hai kho khớp phần đầu vẫn phục hồi đúng đoạn thiếu ở giữa hoặc cuối
+PASS Hai kho khớp phần đầu vẫn phục hồi đúng đoạn thiếu ở giữa hoặc cuối
+PASS Giữ cả hai lý do khi kho phục hồi lệch sau một đoạn giống nhau
+PASS Kho 5.0.0 đã chuyển từ JSON được bổ sung bản phục hồi
+PASS Mất SQLite chính vẫn đủ 140 giây kể cả đoạn thêm sau chuyển đổi
+PASS Kho chính tái tạo có đủ cả hai đoạn
+PASS SQLite rỗng không che các đoạn ở kho phục hồi
+PASS Kho chính hỏng vẫn ghi thêm và giữ nguyên bản lỗi
+PASS Dữ liệu ghi bổ sung vào kho phục hồi tồn tại sau mở lại
+PASS Hỏng kho phục hồi không cản lưu vào SQLite chính
+PASS Mất tệp chính khi đang chạy vẫn giữ đủ 200 giây
+PASS Khôi phục quyền ghi khi đang chạy, đoạn trùng không làm kẹt đoạn mới
+PASS Tách ngày lỗi, vẫn giữ ba lượt nghỉ và hai lần bỏ qua của ngày hợp lệ
+PASS Tệp nhập lỗi được giữ riêng, không chặn lần nhập tiếp theo
+PASS Các ngày được cứu vẫn còn khi mở lại

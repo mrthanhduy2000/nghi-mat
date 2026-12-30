@@ -1,0 +1,61 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Nghỉ Mắt · Lịch sử đến bản 1.2</title>
+<style>
+:root{--bg:#f4f6f2;--card:#fff;--text:#132c2f;--soft:#526767;--line:#d5dfd8;--accent:#00685c;--hover:#e2f4eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1719;--card:#122427;--text:#f0f7f4;--soft:#b1c5c0;--line:#2b4142;--accent:#acead2;--hover:#213f3d}}
+*{box-sizing:border-box}body{margin:0 auto;color:var(--text);background:var(--bg);padding:30px 20px;max-width:1010px;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{border-radius:24px;padding:clamp(24px,4vw,48px);background:radial-gradient(ellipse at right bottom,#1b5251,#0c2026 69%);color:#f6faf6;position:relative;overflow:hidden;isolation:isolate}header:after{content:"";position:absolute;right:-45px;bottom:-92px;border:1px solid #a8f4d630;border-radius:50%;width:324px;height:324px;box-shadow:0 0 0 32px #b8ffdf08,0 0 0 66px #b8ffdf08,0 0 0 100px #b8ffdf08;z-index:-1}
+.brand{color:#b1efdc;display:flex;gap:12px;align-items:center;font-size:13px;font-weight:650;letter-spacing:3px}h1{font:500 clamp(35px,5vw,54px)/1.18 Georgia,serif;margin:28px 0 12px}
+header p{max-width:660px;color:#d7ede6;margin:0}h2{font-size:21px;line-height:1.3;font-weight:600;margin:7px 0 10px}
+.controls,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls{margin:24px 0 16px;justify-content:space-between}button,select,input{font:inherit;color:var(--text);border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 14px}button,select{cursor:pointer}button:hover,select:hover{background:var(--hover)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+input{min-width:0;flex:1}form{flex:1;max-width:490px}#count,small,footer,summary{font-size:14px;color:var(--soft)}#count{margin:0 0 12px}
+article{display:grid;grid-template-columns:115px auto;column-gap:26px;border-top:1px solid var(--line);padding:24px 16px;scroll-margin:16px}
+article:target,article.current{border-radius:18px;background:var(--card);border:1px solid var(--line)}article a{color:var(--accent);font-size:32px;line-height:1.3;font-weight:580;text-decoration:none;letter-spacing:-.6px}
+article a:hover{text-decoration:underline}article p{margin:0 0 10px}article small{display:block}article[hidden]{display:none}
+details{margin:25px 0 0;border:1px solid var(--line);border-radius:15px;padding:16px 20px}summary{color:var(--accent);cursor:pointer;font-weight:600}footer{margin-top:24px;padding:4px}footer a{color:var(--accent)}
+@media(max-width:600px){body{padding:14px}article{grid-template-columns:1fr;gap:7px;padding:18px 12px}article div:first-child{display:flex;align-items:center;gap:15px}h2{font-size:19px}.controls{align-items:stretch;flex-direction:column}}
+@media print{.controls,footer a,#count{display:none}article{break-inside:avoid}article[hidden]{display:grid}header,header p,.brand{background:none;color:var(--text)}body{padding:0;font-size:12pt}header{padding:8px}h1{margin:6pt 0}}
+</style></head>
+<body id="top">
+<header>
+<div class="brand"><svg width="33" height="25" viewBox="0 0 36 27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M1 14Q18 24 35 14M7 16A11 11 0 0 1 29 16M10 23Q18 26 26 23"/></svg>NGHỈ MẮT</div>
+<h1>Từ 0.1 đến 1.2</h1>
+<p>Phiên bản 1.2 dùng mã cài đặt <strong>6.2.0</strong>. Đây là hai cách gọi của cùng một bản. Ứng dụng trên máy và nhật ký kỹ thuật vẫn hiển thị mã cài đặt.</p>
+</header>
+<details open><summary>Cách đọc các mốc</summary>
+<p>Những số ngắn dưới đây được quy đổi theo thứ tự các mốc Mac có tài liệu. Mốc đầu là 0.1. Sau 0.9 là 1.0, sau 1.9 là 2.0. Mã gốc đi kèm giúp đối chiếu khi kiểm tra hoặc chuyển dữ liệu.</p>
+<p>Trước mốc 0.1, bản Mac chưa rõ số đã nhắc mỗi 20 phút, hướng dẫn nhìn xa và nhắm mắt, lưu nhật ký và xuất CSV. Nhánh Windows v1–v3.1 bổ sung lịch nhiều mức, nghỉ trưa, bảng nhanh, chủ đề, chuông và kiểm tra cảm biến.</p></details>
+<div class="controls"><form role="search"><input type="search" id="q" aria-label="Tìm theo số phiên bản hoặc tính năng" placeholder="Tìm phiên bản, khóa máy, lịch sử…" autocomplete="off"><button type="reset">Xóa lọc</button></form>
+<select id="sort" aria-label="Thứ tự phiên bản"><option value="new">Mới nhất trước</option><option value="old">Từ bản đầu tiên</option></select></div>
+<p id="count" aria-live="polite"></p><main><article id="v1-2" class="current"><div><a href="#v1-2">1.2</a><small>Mã 6.2.0</small></div><div><h2>Nhắc nghỉ nhẹ hơn, giảm tải khi mở cài đặt</h2><p>Trên Mac, lời nhắc 20 giây dùng cửa sổ gọn hơn. Đồng hồ và cảm biến cập nhật riêng. Biểu đồ chỉ điều chỉnh phần thời gian đang chạy. Âm báo giữ cách phát cũ và đọc ít dữ liệu hơn khi vẽ dạng sóng. Trên Windows, việc nạp, thống kê và xuất lịch sử cần ít bộ nhớ hơn.</p><small>Kiểm thử và bảng đo bộ nhớ 6.2.0</small></div></article>
+<article id="v1-1"><div><a href="#v1-1">1.1</a><small>Mã 6.1.0</small></div><div><h2>Đồng hồ tối giản, màu dịu hơn</h2><p>Trên Mac, bấm vào thời gian để đổi giữa vòng mảnh và kiểu chỉ hiện số. Màu ngọc, trời và đào đi kèm nhãn trạng thái. Hai nền tảng tải ảnh theo kích thước hiển thị và giải phóng giao diện đã đóng. Mac giảm dữ liệu lặp trong lịch sử và lưu đúng nửa phiên còn lại ngay sau lượt nghỉ giữa phiên.</p><small>Kiểm thử Mac và Windows 6.1.0</small></div></article>
+<article id="v1-0"><div><a href="#v1-0">1.0</a><small>Mã 6.0.0</small></div><div><h2>Đồng hồ vòng cung và bảng thu gọn</h2><p>Trên Mac, vòng cung cho biết thời gian còn lại tới mốc nghỉ. Dãy vạch đo tiến độ cả chu kỳ. Lịch và biểu đồ cho phép xem từng phiên, ngày hoặc tháng. Windows có tiến độ theo phiên và biểu đồ bảy ngày.</p><small>Bản Mac đã cài và kết quả thử 6.0.0</small></div></article>
+<article id="v0-9"><div><a href="#v0-9">0.9</a><small>Mã 5.0.2</small></div><div><h2>Khóa màn hình ngay trong lượt nghỉ</h2><p>Khi quy tắc đặt lại đang bật, khóa máy lúc đang chớp mắt sau phiên 4/6 sẽ đóng lời nhắc, về 1/6 và không tính lượt đang dở là đã hoàn tất.</p><small>Kết quả thử 5.0.2 và các ca phát lại tín hiệu khóa</small></div></article>
+<article id="v0-8"><div><a href="#v0-8">0.8</a><small>Mã 5.0.1</small></div><div><h2>Bảo vệ lịch sử khi bị gián đoạn</h2><p>Sửa lỗi chuyển ngày, giữ giờ hoãn khi tạm dừng và tránh đặt lại nhiều lần trong cùng một lần rời máy. Thêm khả năng phục hồi nếu kho dữ liệu chính gặp lỗi.</p><small>Kết quả thử 5.0.1</small></div></article>
+<article id="v0-7"><div><a href="#v0-7">0.7</a><small>Mã 5.0.0</small></div><div><h2>Lưu phiên và chuyển lịch sử</h2><p>Khôi phục đồng hồ sau khi mở lại, lưu lịch sử Mac bằng SQLite và chuyển nhật ký giữa Mac với Windows bằng tệp JSON. Các hạng mục dự kiến 4.2–4.4 được gộp vào mốc này.</p><small>Kế hoạch và kết quả thử 5.0.0</small></div></article>
+<article id="v0-6"><div><a href="#v0-6">0.6</a><small>Mã 4.1.1</small></div><div><h2>Giữ trạng thái tạm dừng khi rời máy</h2><p>Sửa trường hợp đang tạm dừng ở 4/6 và màn hình tắt trước khi máy nhận tín hiệu nắp. Khi quay lại, lịch phục hồi hiện 1/6 · Ⅱ 10:00.</p><small>Kết quả thử 4.1.1</small></div></article>
+<article id="v0-5"><div><a href="#v0-5">0.5</a><small>Mã 4.1.0</small></div><div><h2>Lịch Đang phục hồi</h2><p>Chia phiên 20 phút thành hai nửa, nghỉ 20 giây ở giữa. Gập nắp hoặc cho máy ngủ đưa chu kỳ về 1/6.</p><small>Hướng dẫn Mac và báo cáo 4.1.1</small></div></article>
+<article id="v0-4"><div><a href="#v0-4">0.4</a><small>Mã 4.0.0</small></div><div><h2>Thiết kế lại giao diện Mac</h2><p>Làm mới bảng điều khiển và màn hình nghỉ, ưu tiên đồng hồ và thao tác thường dùng.</p><small>Trao đổi về đợt thiết kế lại giao diện Mac</small></div></article>
+<article id="v0-3"><div><a href="#v0-3">0.3</a><small>Mã 3.3.0</small></div><div><h2>Biết mình đang ở phiên nào</h2><p>Bổ sung bộ đếm phiên theo chu kỳ như trên Windows. Chẳng hạn, 3/6 là phiên thứ ba trong sáu phiên trước kỳ nghỉ dài.</p><small>Trao đổi nâng cấp và ảnh bảng nhanh trước bản 4.0.0</small></div></article>
+<article id="v0-2"><div><a href="#v0-2">0.2</a><small>Mã 3.2.0</small></div><div><h2>Thống kê lượt nghỉ</h2><p>Bắt đầu lưu lượt nghỉ hoàn tất theo ngày. Những ngày chưa có dữ liệu được để trống khi xuất CSV.</p><small>Hướng dẫn Mac, mục Lịch sử</small></div></article>
+<article id="v0-1"><div><a href="#v0-1">0.1</a><small>Mã 3.1.1</small></div><div><h2>Ghi lại thời gian làm việc</h2><p>Nhật ký giữ thời gian làm việc và phần phiên đã chạy. Các ngày cũ ở mốc này chưa có số lượt nghỉ.</p><small>Hướng dẫn Mac và dữ liệu tương thích cũ</small></div></article></main>
+<footer>Đối chiếu theo hướng dẫn, trao đổi nâng cấp và kết quả kiểm thử trong dự án. Chỉ các mốc có tài liệu được liệt kê. <a href="#top">Về đầu trang ↑</a></footer>
+<script>
+const q=document.querySelector('#q'),sort=document.querySelector('#sort'),list=document.querySelector('main');
+const cards=Array.from(list.children), normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d');
+function update(){
+ const find=normal(q.value.trim()), order=sort.value==='old'?[...cards].reverse():cards;
+ let total=0;
+ for(const item of order){
+  item.hidden=!normal(item.textContent).includes(find);
+  if(!item.hidden)total++;
+  list.appendChild(item)
+ }
+ document.querySelector('#count').textContent=total?total+' / '+cards.length+' phiên bản':'Chưa thấy mốc phù hợp. Hãy thử một từ ngắn hơn.';
+}
+q.form.onsubmit=e=>e.preventDefault();q.form.onreset=e=>{e.preventDefault();q.value='';update();q.focus()};q.oninput=sort.onchange=update;update();
+</script>
+</body></html>

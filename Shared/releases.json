@@ -1,0 +1,74 @@
+[
+  {
+    "build": "3.1.1",
+    "title": "Ghi lại thời gian làm việc",
+    "detail": "Nhật ký giữ thời gian làm việc và phần phiên đã chạy. Các ngày cũ ở mốc này chưa có số lượt nghỉ.",
+    "source": "Hướng dẫn Mac và dữ liệu tương thích cũ"
+  },
+  {
+    "build": "3.2.0",
+    "title": "Thống kê lượt nghỉ",
+    "detail": "Bắt đầu lưu lượt nghỉ hoàn tất theo ngày. Những ngày chưa có dữ liệu được để trống khi xuất CSV.",
+    "source": "Hướng dẫn Mac, mục Lịch sử"
+  },
+  {
+    "build": "3.3.0",
+    "title": "Biết mình đang ở phiên nào",
+    "detail": "Bổ sung bộ đếm phiên theo chu kỳ như trên Windows. Chẳng hạn, 3/6 là phiên thứ ba trong sáu phiên trước kỳ nghỉ dài.",
+    "source": "Trao đổi nâng cấp và ảnh bảng nhanh trước bản 4.0.0"
+  },
+  {
+    "build": "4.0.0",
+    "title": "Thiết kế lại giao diện Mac",
+    "detail": "Làm mới bảng điều khiển và màn hình nghỉ, ưu tiên đồng hồ và thao tác thường dùng.",
+    "source": "Trao đổi về đợt thiết kế lại giao diện Mac"
+  },
+  {
+    "build": "4.1.0",
+    "title": "Lịch Đang phục hồi",
+    "detail": "Chia phiên 20 phút thành hai nửa, nghỉ 20 giây ở giữa. Gập nắp hoặc cho máy ngủ đưa chu kỳ về 1/6.",
+    "source": "Hướng dẫn Mac và báo cáo 4.1.1"
+  },
+  {
+    "build": "4.1.1",
+    "title": "Giữ trạng thái tạm dừng khi rời máy",
+    "detail": "Sửa trường hợp đang tạm dừng ở 4/6 và màn hình tắt trước khi máy nhận tín hiệu nắp. Khi quay lại, lịch phục hồi hiện 1/6 · Ⅱ 10:00.",
+    "source": "Kết quả thử 4.1.1"
+  },
+  {
+    "build": "5.0.0",
+    "title": "Lưu phiên và chuyển lịch sử",
+    "detail": "Khôi phục đồng hồ sau khi mở lại, lưu lịch sử Mac bằng SQLite và chuyển nhật ký giữa Mac với Windows bằng tệp JSON. Các hạng mục dự kiến 4.2–4.4 được gộp vào mốc này.",
+    "source": "Kế hoạch và kết quả thử 5.0.0"
+  },
+  {
+    "build": "5.0.1",
+    "title": "Bảo vệ lịch sử khi bị gián đoạn",
+    "detail": "Sửa lỗi chuyển ngày, giữ giờ hoãn khi tạm dừng và tránh đặt lại nhiều lần trong cùng một lần rời máy. Thêm khả năng phục hồi nếu kho dữ liệu chính gặp lỗi.",
+    "source": "Kết quả thử 5.0.1"
+  },
+  {
+    "build": "5.0.2",
+    "title": "Khóa màn hình ngay trong lượt nghỉ",
+    "detail": "Khi quy tắc đặt lại đang bật, khóa máy lúc đang chớp mắt sau phiên 4/6 sẽ đóng lời nhắc, về 1/6 và không tính lượt đang dở là đã hoàn tất.",
+    "source": "Kết quả thử 5.0.2 và các ca phát lại tín hiệu khóa"
+  },
+  {
+    "build": "6.0.0",
+    "title": "Đồng hồ vòng cung và bảng thu gọn",
+    "detail": "Trên Mac, vòng cung cho biết thời gian còn lại tới mốc nghỉ. Dãy vạch đo tiến độ cả chu kỳ. Lịch và biểu đồ cho phép xem từng phiên, ngày hoặc tháng. Windows có tiến độ theo phiên và biểu đồ bảy ngày.",
+    "source": "Bản Mac đã cài và kết quả thử 6.0.0"
+  },
+  {
+    "build": "6.1.0",
+    "title": "Đồng hồ tối giản, màu dịu hơn",
+    "detail": "Trên Mac, bấm vào thời gian để đổi giữa vòng mảnh và kiểu chỉ hiện số. Màu ngọc, trời và đào đi kèm nhãn trạng thái. Hai nền tảng tải ảnh theo kích thước hiển thị và giải phóng giao diện đã đóng. Mac giảm dữ liệu lặp trong lịch sử và lưu đúng nửa phiên còn lại ngay sau lượt nghỉ giữa phiên.",
+    "source": "Kiểm thử Mac và Windows 6.1.0"
+  },
+  {
+    "build": "6.2.0",
+    "title": "Nhắc nghỉ nhẹ hơn, giảm tải khi mở cài đặt",
+    "detail": "Trên Mac, lời nhắc 20 giây dùng cửa sổ gọn hơn. Đồng hồ và cảm biến cập nhật riêng. Biểu đồ chỉ điều chỉnh phần thời gian đang chạy. Âm báo giữ cách phát cũ và đọc ít dữ liệu hơn khi vẽ dạng sóng. Trên Windows, việc nạp, thống kê và xuất lịch sử cần ít bộ nhớ hơn.",
+    "source": "Kiểm thử và bảng đo bộ nhớ 6.2.0"
+  }
+]

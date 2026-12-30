@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<OutputType>WinExe</OutputType>
+<TargetFramework>net10.0-windows</TargetFramework>
+<UseWPF>true</UseWPF>
+<UseWindowsForms>true</UseWindowsForms>
+<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+<SelfContained>true</SelfContained>
+<PublishSingleFile>true</PublishSingleFile>
+<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+<ApplicationManifest>app.manifest</ApplicationManifest>
+<ApplicationIcon>NghiMat.ico</ApplicationIcon>
+<Version>6.2.0</Version><Product>Nghỉ Mắt</Product>
+<AssemblyTitle>Nghỉ Mắt</AssemblyTitle>
+<Description>Nghỉ Mắt Windows</Description>
+<DebugType>embedded</DebugType>
+<Nullable>enable</Nullable>
+</PropertyGroup>
+<ItemGroup><EmbeddedResource Include="../../Shared/history-v1.json" LogicalName="history-v1.json"/>
+    <EmbeddedResource Include="../../Shared/rhythms.json" LogicalName="rhythms.json"/><Resource Include="NghiMat.ico;Dawn.png;Dusk.png"/></ItemGroup></Project>
+
+

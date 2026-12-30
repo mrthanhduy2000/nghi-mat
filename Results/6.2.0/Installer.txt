@@ -1,0 +1,31 @@
+PASS Không chạy hai lần cập nhật đồng thời
+PASS Khóa hệ thống ngăn hai bộ cài tranh chấp
+PASS Từ chối hoán đổi khi thiếu dấu bảo vệ hoặc sai thư mục
+PASS Hoán đổi và hoàn nguyên trên hệ tệp thật đều giữ nguyên hai thư mục
+PASS Không tạo lịch sử trống khi tìm thấy bản được bảo vệ sau gián đoạn
+PASS Bộ cài mới tự nhận lại khóa khi tiến trình cũ đã mất
+PASS Phục hồi khi bootstrap thất bại
+PASS Từ chối phiên bản sai và khôi phục trạng thái cũ
+PASS Cài bằng tệp command giữ lịch hai bước và chờ thủ công
+PASS Dọn bản đã xác minh vào Thùng rác và giữ thư mục trùng tên
+PASS Mở lại đúng bộ cài không dừng đồng hồ, tạo bản sao hoặc khởi động thêm
+PASS Cùng mã nhưng tiến trình giám sát đã đổi thì sửa lại thay vì bỏ qua
+PASS Mô phỏng bản 3.1.1 đang chạy chốt nhật ký, sao lưu và chuyển phiên
+PASS Giữ bản sao nếu ứng dụng mới cảnh báo khi chuyển dữ liệu
+PASS Chưa xác nhận đọc dữ liệu thì không dọn bản sao
+PASS Không ghi đè dữ liệu đã chốt khi bước sao chép gặp lỗi (deny)
+PASS Không ghi đè dữ liệu đã chốt khi bước sao chép gặp lỗi (truncate)
+PASS Không ghi đè dữ liệu đã chốt khi bước sao chép gặp lỗi (silent)
+PASS Không ghi đè dữ liệu đã chốt khi bước sao chép gặp lỗi (cancel)
+PASS Khởi động lại bản cũ nếu dừng dịch vụ lỗi sau khi chốt
+PASS Khôi phục nguyên thư mục, không ghép tệp SQLite hoặc phiên từ lần chuyển lỗi
+PASS Khởi động một lần sau khi cập nhật lỗi, giữ tùy chọn không tự chạy
+PASS Phục hồi khi đang tắt và không tự chạy
+PASS Phục hồi khi đang tắt và vẫn tự chạy
+PASS Chuyển trạng thái launchctl disable cũ sang cờ không tự chạy
+PASS Dừng trong lúc tiến trình giám sát đang đợi
+PASS Cập nhật trong khi chờ chạy lại, tôn trọng lựa chọn đăng nhập
+PASS Đợi phiên phản hồi chậm trước khi dừng, bật lại bằng start
+PASS Giữ dữ liệu v5, hẹn giờ tạm dừng và các đoạn đang chờ lưu
+PASS Đặt lịch mới xóa hẹn giờ, giữ chế độ thủ công và hai lịch sử
+PASS Gỡ trong lúc giám sát đang đợi, giữ lịch sử

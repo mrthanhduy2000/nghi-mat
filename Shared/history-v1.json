@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "rows": [
+    {"start": 1704067200000, "end": 1704067800000, "reason": "Nghỉ giữa phiên"},
+    {"start": 1704067820000, "end": 1704068420000, "reason": "Đủ phiên"}
+  ],
+  "breaks": {"since": "2024-01-01", "days": {"2024-01-01": {"short": 1, "medium": 0, "long": 0, "lunch": 0, "midway": 1}}},
+  "actions": {"since": "2024-01-01", "days": {"2024-01-01": {"snoozed": 1, "skipped": 0, "interrupted": 1, "completed": 2}}}
+}

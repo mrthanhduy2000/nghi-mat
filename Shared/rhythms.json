@@ -1,0 +1,5 @@
+[
+  {"profile":"Đang phục hồi","work":20,"midpoint":20,"breaks":[30,30,300,30,30,900],"total":1440},
+  {"profile":"Bình thường","work":20,"midpoint":0,"breaks":[30,30,300,30,30,900],"total":1320},
+  {"profile":"Khô mắt nhiều","work":15,"midpoint":20,"breaks":[45,45,300,45,45,900],"total":1500}
+]

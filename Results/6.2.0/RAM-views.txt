@@ -1,0 +1,36 @@
+PASS Không dựng giao diện ẩn khi khởi động
+PASS Nhắc giữa phiên đúng vị trí và không chiếm bàn phím
+PASS Cập nhật số giây trên bảng nghỉ giữa phiên
+PASS Thu gọn giữ lại thời gian và tháo nút
+PASS Bỏ qua tiếp tục nửa sau của phiên
+PASS Hết giờ tự tiếp tục và tháo bảng
+PASS Đổi ngày trong khi nghỉ không hiện số phiên cũ
+PASS Qua ngày bắt đầu phiên đầy đủ
+PASS Bảng nhanh dưới menu (761.0, 396.0, 398.0, 496.0)
+PASS Đổi sang bảng thu gọn ngay khi đang mở
+PASS Mở rộng về đúng kích thước
+PASS Nhấn lại biểu tượng mắt đóng bảng
+PASS Đóng qua hàm của nút ×
+PASS Tháo bảng nhanh khi đóng
+PASS Phím Esc đóng bảng
+PASS Báo trước ở giữa (161.0, 72.0, 1147.0, 756.0)
+PASS Nghỉ ngay ở giữa
+PASS Thu gọn cửa sổ
+PASS Tháo giao diện nghỉ khi thu gọn
+PASS Hiện lại đúng giữa
+PASS Khi ngủ đóng tất cả cửa sổ nhắc
+PASS Tín hiệu thức không tự khởi động đếm ngay
+PASS Báo mở máy ở giữa (257.0, 197.0, 956.0, 505.0)
+PASS Ẩn sau 5 giây và đếm mới
+PASS Bảng nhanh 1 10:00 → 09:59
+PASS Bảng nhanh 2 09:59 → 09:58
+PASS Thu gọn 1 09:58 → 09:57
+PASS Thu gọn 2 09:57 → 09:56
+PASS Nghỉ 1 00:30 → 00:29
+PASS Nghỉ 2 00:29 → 00:28
+PASS Sẵn sàng 1 00:05 → 00:04
+PASS Sẵn sàng 2 00:04 → 00:03
+PASS Cài đặt 1 10:00 → 09:59
+PASS Cài đặt 2 09:59 → 09:58
+PASS Giải phóng Cài đặt lần 1
+PASS Giải phóng Cài đặt lần 2
