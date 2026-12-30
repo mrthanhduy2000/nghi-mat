@@ -72,7 +72,7 @@ import Combine
   m.showTime = true
   c.render()
   verify(c.panel, "Nghỉ", CGRect(x: 710, y: 372, width: 240, height: 90))
-  m.set(.welcome, 5)
+  m.set(.welcome, Model.welcomeDuration)
   c.render()
   verify(c.welcome, "Sẵn sàng", CGRect(x: 590, y: 251, width: 210, height: 69))
   m.beginFreshWork()

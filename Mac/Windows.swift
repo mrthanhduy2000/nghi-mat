@@ -16,11 +16,12 @@ enum Layout {
       x: min(safe.maxX - width, max(safe.minX, anchor.midX - width / 2)),
       y: top - height, width: width, height: height)
   }
-  static func midpoint(_ visible: CGRect) -> CGRect {
-    let safe = visible.insetBy(dx: 16, dy: 16)
-    let w = min(safe.width, 366)
-    let h = min(safe.height, 112)
-    return CGRect(x: safe.maxX - w, y: safe.maxY - h, width: w, height: h)
+  static func midpoint(_ visible: CGRect, placement: ReminderPlacement = .topRight) -> CGRect {
+    let dx = min(16, visible.width / 12), dy = min(16, visible.height / 12)
+    let safe = visible.insetBy(dx: dx, dy: dy)
+    let w = min(safe.width, 366), h = min(safe.height, 112)
+    return CGRect(x: placement.left ? safe.minX : safe.maxX - w,
+                  y: placement.bottom ? safe.minY : safe.maxY - h, width: w, height: h)
   }
   static func alert(_ r: CGRect, welcome: Bool) -> CGRect {
     let w = min(r.width - 24, max(welcome ? 720 : 920, r.width * (welcome ? 0.65 : 0.78)))

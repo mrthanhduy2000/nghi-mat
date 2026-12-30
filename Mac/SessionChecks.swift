@@ -316,8 +316,8 @@ func sessionChecks(_ parent: Files, check: (Bool, String) -> Void) {
         && preview.cycle?.number == 1, "Qua ngày trong lúc thử không sinh phiên đủ sau một giây")
   let hello = make()
   hello.toggleWake()
-  hello.set(.welcome, 5)
-  advance(hello, 3, 3)
+  hello.set(.welcome, Model.welcomeDuration)
+  advance(hello, 1, 1)
   hello.pause()
   let pausedHello = open(hello.db)
   check(pausedHello.phase == .welcome && pausedHello.paused && pausedHello.left == 2,

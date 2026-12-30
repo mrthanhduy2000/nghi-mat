@@ -163,7 +163,7 @@ extension Model {
       if slept || age > 86_400_000 || (crossedDay && t.phase == .work && t.delayed != true) {
         resetDuringAbsence = resetForLock
         restartCycle(reason: slept ? "Máy đã ngủ khi ứng dụng đóng" : "Bắt đầu ngày mới")
-        if wake && !paused { set(.welcome, 5) }
+        if wake && !paused { set(.welcome, Self.welcomeDuration) }
         return
       }
       // A snapshot and its timer travel together. Do not combine a break
@@ -194,8 +194,9 @@ extension Model {
         return
       }
       if t.phase == .welcome && wake && (1...5000).contains(t.remaining) {
-        set(.welcome, 5)
-        left = Double(t.remaining) / 1000
+        set(.welcome, Self.welcomeDuration)
+        // Keep a paused legacy five-second greeting, capped at the new duration.
+        left = min(Self.welcomeDuration, Double(t.remaining) / 1000)
         savePause()
         return
       }
@@ -211,7 +212,7 @@ extension Model {
         if deadline > now && deadline <= now + 3_600_000 { pauseUntil = deadline }
         else { paused = false; savePause() }
       }
-    } else if wake { set(.welcome, 5) }
+    } else if wake { set(.welcome, Self.welcomeDuration) }
   }
 
   var canResetSlot: Bool { normal && online }

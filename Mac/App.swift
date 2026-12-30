@@ -38,6 +38,7 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
   private var coveredPhase: Phase?
   var quick: QuickPanel!
   var midpointPanel: Reminder?
+  private var lastPlacement: ReminderPlacement = .center
   var panel: Reminder!, welcome: Reminder!, settings: NSWindow!
   var timer: Timer?, signalSource: DispatchSourceSignal?
   var power = WakeGuard(), dark = false, away = false, locked = false
@@ -200,7 +201,10 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
       let screen = NSScreen.screens.first(where: { $0.frame.contains(NSEvent.mouseLocation) })
         ?? NSScreen.main
     else { return }
-    w.setFrame(Layout.alert(screen.visibleFrame, welcome: w === welcome), display: true)
+    let placement = m.prefs.reminderPlacement
+    w.setFrame(placement == .center
+      ? Layout.alert(screen.visibleFrame, welcome: w === welcome)
+      : Layout.midpoint(screen.visibleFrame, placement: placement), display: true)
   }
   func windowWillClose(_ notification: Notification) {
     guard let window = notification.object as? NSWindow, window === settings else { return }
@@ -227,6 +231,10 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
     m.refreshLogin()
     // Let settings cover only the current reminder. Closing settings restores
     // it without interfering with a manual minimize or the next scheduled break.
+    if let toast = midpointPanel, toast.isVisible {
+      coveredPhase = m.phase
+      toast.dismiss()
+    }
     if panel.isVisible {
       coveredPhase = m.phase
       panel.dismiss()
@@ -384,7 +392,7 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
       let screen = NSScreen.screens.first(where: { $0.frame.contains(NSEvent.mouseLocation) })
         ?? NSScreen.main
     else { return }
-    panel.setFrame(Layout.midpoint(screen.visibleFrame), display: true)
+    panel.setFrame(Layout.midpoint(screen.visibleFrame, placement: m.prefs.reminderPlacement), display: true)
   }
   func render() {
     // Keep short cues accurate while minimized, without preventing idle sleep.
@@ -398,8 +406,16 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
     if settings?.isVisible != true || coveredPhase != m.phase { coveredPhase = nil }
     let canShow = m.online && !m.paused && !m.hidden && coveredPhase == nil
+    let placement = m.prefs.reminderPlacement
+    let large = placement == .center
+    if lastPlacement != placement {
+      lastPlacement = placement
+      if panel.isVisible { panel.dismiss() }
+      if welcome.isVisible { welcome.dismiss() }
+      if let toast = midpointPanel, toast.isVisible { toast.dismiss() }
+    }
     if let toast = midpointPanel {
-      if canShow && m.phase == .midpoint {
+      if canShow && !large && m.phase == .midpoint {
         if !toast.isVisible {
           positionMidpoint(toast)
           toast.present()
@@ -410,14 +426,15 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
         toast.dismiss()
       }
     }
-    let show = canShow && (m.resting || m.phase == .notice || m.phase == .wait)
+    let show = canShow && ((large && m.phase == .midpoint) || m.resting || m.phase == .notice || m.phase == .wait)
     if show && !panel.isVisible {
       quick.dismiss()
+      panel.allowsFocus = large
       centerAlert(panel)
       panel.present()
       // Do not steal Enter/Esc while someone is typing in another app.
       // The reminder can still become key when deliberately clicked.
-      if NSApp.isActive { panel.makeKey() }
+      if large && NSApp.isActive { panel.makeKey() }
     }
     if !show && panel.isVisible { panel.dismiss() }
     if canShow && m.phase == .welcome {

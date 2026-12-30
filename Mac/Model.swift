@@ -2,7 +2,23 @@ import AVFoundation
 import Combine
 import SwiftUI
 
+enum ReminderPlacement: String, CaseIterable, Codable {
+  case center, topRight, topLeft, bottomLeft, bottomRight
+  var label: String {
+    switch self {
+    case .center: return "Giữa màn hình"
+    case .topRight: return "Trên phải"
+    case .topLeft: return "Trên trái"
+    case .bottomLeft: return "Dưới trái"
+    case .bottomRight: return "Dưới phải"
+    }
+  }
+  var left: Bool { self == .topLeft || self == .bottomLeft }
+  var bottom: Bool { self == .bottomLeft || self == .bottomRight }
+}
+
 struct Comfort: Codable {
+  var reminderPlacement: ReminderPlacement = .center
   var theme = 0, label = true, blink = true, sound = true, start = false, tone = 0, volume = 60,
     adaptive = true, showCycle = true, blinkEvery = 0, resetOnDarkLock = true, compactPanel = false,
     numbersOnly = false
@@ -12,6 +28,7 @@ extension Comfort {
   init(from decoder: Decoder) throws {
     self.init()
     let c = try decoder.container(keyedBy: CodingKeys.self)
+    reminderPlacement = (try? c.decode(ReminderPlacement.self, forKey: .reminderPlacement)) ?? .center
     theme = try c.decodeIfPresent(Int.self, forKey: .theme) ?? theme
     label = try c.decodeIfPresent(Bool.self, forKey: .label) ?? label
     blink = try c.decodeIfPresent(Bool.self, forKey: .blink) ?? blink
@@ -59,6 +76,7 @@ final class Model: ObservableObject {
   let objectWillChange = ObservableObjectPublisher()
   let db: Files
   var settings: Schedule, prefs: Comfort, rhythm: Rhythm
+  static let welcomeDuration = 3.0
   var automatic: Bool, wake: Bool, paused: Bool, online = false
   var loadingSession = true, lastSnapshot = 0.0
   var phase = Phase.work, kind = Kind.short
@@ -390,6 +408,11 @@ final class Model: ObservableObject {
     // A lid close can emit dark+lock, a closed sample, willSleep and wake.
     // They describe a single absence until the session is usable again.
     let needsReset = (hard || lockReset || offDuringPause || possibleClose) && !resetDuringAbsence
+    // A screen lock can arrive first. Still show the greeting for the
+    // subsequent lid/sleep event without resetting today's cycle twice.
+    if hard && resetDuringAbsence && wake && !paused && normal {
+      set(.welcome, Self.welcomeDuration)
+    }
     if needsReset || (online && !usable) {
       closeQuick()
       if testing > 0 { restoreTest() }
@@ -398,7 +421,7 @@ final class Model: ObservableObject {
         let reason = hard ? "Ngủ hoặc gập nắp" : lockReset ? "Khóa màn hình" :
           possibleClose ? "Màn hình tắt khi vắng mặt" : "Tắt màn hình khi tạm dừng"
         restartCycle(reason: reason)
-        if wake && !paused && (hard || !lockReset) { set(.welcome, 5) }
+        if wake && !paused && (hard || !lockReset) { set(.welcome, Self.welcomeDuration) }
       } else {
         stopSound()
         finishRow("Màn hình hoặc phiên tạm khóa")
@@ -421,7 +444,7 @@ final class Model: ObservableObject {
         // A longer absence counts as time away, never as work or a completed break.
         if now - since >= 180 && !paused && normal {
           work()
-          if wake { set(.welcome, 5) }
+          if wake { set(.welcome, Self.welcomeDuration) }
         }
         snapshot()
       }

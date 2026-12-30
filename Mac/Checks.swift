@@ -193,12 +193,12 @@ func checks(_ db: Files) {
   m.availability(false, hard: true)
   advance(7200)
   check(
-    !m.online && m.phase == .welcome && m.left == 5
+    !m.online && m.phase == .welcome && m.left == 3
       && m.rows.last.map { $0.end - $0.start } == 300000, "Hai giờ ngủ không cộng vào lịch sử")
   m.availability(true)
-  advance(3)
+  advance(1)
   m.availability(true)
-  check(m.left == 2, "Tín hiệu trùng không đặt lại báo 5 giây")
+  check(m.left == 2, "Tín hiệu trùng không đặt lại báo 3 giây")
   advance(2)
   check(
     m.normal && m.left == 1200 && m.rhythm.minutes == 0 && m.currentTotal.1 == previousSessions,
@@ -216,7 +216,23 @@ func checks(_ db: Files) {
     CGRect(x: 0, y: 101, width: 1470, height: 822),
     CGRect(x: -1920, y: 40, width: 1920, height: 1040), CGRect(x: 0, y: 0, width: 800, height: 490),
   ]
+  let legacyStyle = try! JSONDecoder().decode(Comfort.self, from: Data(#"{"label":false}"#.utf8))
+  check(legacyStyle.reminderPlacement == .center && !legacyStyle.label, "Mặc định giữa màn hình, giữ tùy chọn cũ")
+  let unknownStyle = try! JSONDecoder().decode(Comfort.self, from: Data(#"{"label":false,"reminderPlacement":"unknown"}"#.utf8))
+  check(unknownStyle.reminderPlacement == .center && !unknownStyle.label, "Vị trí không hợp lệ không làm mất cài đặt")
+  for placement in ReminderPlacement.allCases {
+    var prefs = legacyStyle
+    prefs.reminderPlacement = placement
+    let copy = try! JSONDecoder().decode(Comfort.self, from: JSONEncoder().encode(prefs))
+    check(copy.reminderPlacement == placement, "Lưu vị trí " + placement.label)
+  }
   for r in rects {
+    let safe = r.insetBy(dx: 16, dy: 16)
+    for place in ReminderPlacement.allCases where place != .center {
+      let f = Layout.midpoint(r, placement: place)
+      check(safe.contains(f) && (place.left ? f.minX == safe.minX : f.maxX == safe.maxX)
+        && (place.bottom ? f.minY == safe.minY : f.maxY == safe.maxY), "Thanh nhỏ · " + place.label)
+    }
     let frames = [r.minX, r.midX, r.maxX].map {
       Layout.quick(r, anchor: CGRect(x: $0, y: r.maxY, width: 24, height: 33))
     }
@@ -368,7 +384,7 @@ func checks(_ db: Files) {
   try quick("Pause")
   m.pause()
   m.prefs.theme = 2
-  m.set(.welcome, 5)
+  m.set(.welcome, Model.welcomeDuration)
   try snapshot("Welcome", Welcome(m: m), 840, 420)
   m.kind = .medium
   m.pendingMinutes = 60
@@ -424,7 +440,7 @@ func checks(_ db: Files) {
       "Settings-\(i+1)", SettingsView(m: m, page: i) {}, Layout.settingsWidth,
       Layout.settingsHeight - 32)
   }
-  m.set(.welcome, 5)
+  m.set(.welcome, Model.welcomeDuration)
   try render("Welcome", Welcome(m: m), 956, 460)
   m.prefs.theme = 1
   m.set(.notice, 10)
@@ -479,6 +495,11 @@ func checks(_ db: Files) {
   print("Vùng hiển thị", r)
   m.set(.midpoint, 20)
   c.render()
+  verify(c.panel.isVisible && !toast.isVisible && abs(c.panel.frame.midX - r.midX) < 1
+    && abs(c.panel.frame.midY - r.midY) < 1, "Giữa phiên mặc định mở cửa sổ lớn")
+  m.pref(\.reminderPlacement).wrappedValue = .topRight
+  c.render()
+  verify(!c.panel.isVisible && m.left == 20, "Đổi vị trí không đếm lại lượt nghỉ")
   verify(toast.isVisible && toast.frame == Layout.midpoint(r) && !toast.canBecomeKey,
          "Nhắc giữa phiên đúng vị trí và không chiếm bàn phím")
   func button(_ title: String) -> NSButton {
@@ -518,6 +539,7 @@ func checks(_ db: Files) {
   button("Bỏ qua").performClick(nil)
   c.render()
   verify(m.normal && m.left == 1200 && !toast.isVisible, "Qua ngày bắt đầu phiên đầy đủ")
+  m.pref(\.reminderPlacement).wrappedValue = .center
   c.click()
   verify(
     p.isVisible && r.contains(p.frame) && abs(p.frame.maxY - (r.maxY - 8)) < 1,
@@ -550,6 +572,14 @@ func checks(_ db: Files) {
   m.rest()
   c.render()
   verify(centered(c.panel), "Nghỉ ngay ở giữa")
+  for place in ReminderPlacement.allCases where place != .center {
+    m.pref(\.reminderPlacement).wrappedValue = place
+    c.render()
+    verify(c.panel.isVisible && c.panel.frame == Layout.midpoint(r, placement: place)
+      && !c.panel.canBecomeKey && !toast.isVisible, "Nghỉ cuối phiên · " + place.label)
+  }
+  m.pref(\.reminderPlacement).wrappedValue = .center
+  c.render()
   m.hidden = true
   c.render()
   verify(!c.panel.isVisible, "Thu gọn cửa sổ")
@@ -565,9 +595,9 @@ func checks(_ db: Files) {
   c.render()
   verify(
     centered(c.welcome) && c.welcome.ignoresMouseEvents, "Báo mở máy ở giữa \(c.welcome.frame)")
-  m.step(m.last + 5)
+  m.step(m.last + 3)
   c.render()
-  verify(!c.welcome.isVisible && m.normal && m.left == 1200, "Ẩn sau 5 giây và đếm mới")
+  verify(!c.welcome.isVisible && m.normal && m.left == 1200, "Ẩn sau 3 giây và đếm mới")
 }
 
 private func upgradeChecks(_ parent: Files, check: (Bool, String) -> Void) {

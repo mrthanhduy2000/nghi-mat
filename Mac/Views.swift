@@ -479,7 +479,43 @@ struct SettingsView: View {
     )
     .accessibilityAddTraits(selected ? .isSelected : [])
   }
+  private var reminderChoices: some View {
+    VStack(alignment: .leading, spacing: 10) {
+      heading("Thông báo nghỉ ngơi")
+      HStack(spacing: 7) {
+        ForEach(ReminderPlacement.allCases, id: \.self) { placement in
+          let selected = m.prefs.reminderPlacement == placement
+          let center = placement == .center
+          Button {
+            m.pref(\.reminderPlacement).wrappedValue = placement
+          } label: {
+            VStack(spacing: 8) {
+              ZStack {
+                RoundedRectangle(cornerRadius: 5).strokeBorder(selected ? jade : muted, lineWidth: 1)
+                RoundedRectangle(cornerRadius: center ? 3 : 2)
+                  .fill(selected ? jade : muted)
+                  .frame(width: center ? 30 : 20, height: center ? 18 : 7)
+                  .offset(x: center ? 0 : placement.left ? -12 : 12,
+                          y: center ? 0 : placement.bottom ? 9 : -9)
+              }.frame(width: 54, height: 36).accessibilityHidden(true)
+              Text(center ? "Giữa" : placement.label).lineLimit(1).minimumScaleFactor(0.75)
+                .font(.system(size: 12, weight: .medium))
+            }.frame(maxWidth: .infinity).padding(.vertical, 11)
+              .foregroundStyle(selected ? jade : Color.primary)
+              .overlay(RoundedRectangle(cornerRadius: 13)
+                .strokeBorder(selected ? jade : rule, lineWidth: selected ? 2 : 1))
+          }.buttonStyle(SurfaceButton(fill: selected ? jade.opacity(0.10) : Color.primary.opacity(0.035), radius: 13))
+            .accessibilityLabel(center ? "Màn hình lớn ở giữa" : "Thanh nhỏ ở góc " + placement.label.lowercased())
+            .accessibilityAddTraits(selected ? .isSelected : [])
+        }
+      }
+      note(m.prefs.reminderPlacement == .center
+        ? "Mở cửa sổ lớn ở giữa cho cả nghỉ giữa phiên và nghỉ cuối phiên."
+        : "Hiện thanh nhỏ ở góc đã chọn, giữ nguyên tiêu điểm bàn phím.")
+    }
+  }
   @ViewBuilder private var appearance: some View {
+    reminderChoices
     HStack(spacing: 10) {
       ForEach(themes.indices, id: \.self) { i in sceneChoice(i) }
     }
@@ -499,7 +535,7 @@ struct SettingsView: View {
     }
     PreferenceGroup {
       setting(
-        "Chào trong 5 giây khi mở máy", "sunrise",
+        "Báo thời lượng phiên trong 3 giây khi mở máy", "sunrise",
         Binding(get: { m.wake }, set: { _ in m.toggleWake() }))
       separator
       setting(

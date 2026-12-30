@@ -24,7 +24,63 @@ extension Model {
 private struct RestLandscape: View {
   let theme: Int
   let opening: CGRect
+  private var stripTitle: String {
+    if welcome { return "Làm việc \(m.settings.work) phút" }
+    if waiting { return "Đã nghỉ xong" }
+    if notice { return "Sắp đến giờ nghỉ" }
+    return title.0 + " " + title.1
+  }
+  private var strip: some View {
+    VStack(alignment: .leading, spacing: 7) {
+      HStack {
+        Text(welcome || waiting ? m.cycleTitle : caption)
+          .font(.system(size: 13, weight: .semibold)).foregroundStyle(accent)
+        Spacer()
+        if !waiting {
+          Text(m.time).font(.system(size: 17, weight: .medium, design: .rounded)).monospacedDigit()
+        }
+      }
+      Text(stripTitle).font(.system(size: 21, weight: .medium, design: .serif))
+      HStack(spacing: 12) {
+        if welcome {
+          Text("Tự bắt đầu sau \(Int(ceil(m.left))) giây").foregroundStyle(mint)
+        } else if notice {
+          Button("Nghỉ ngay") { m.rest() }
+          Button("Hoãn 5 phút") { m.snooze() }.disabled(m.testing > 0)
+        } else {
+          if waiting {
+            Button("Bắt đầu phiên mới") { m.startNext() }
+          } else {
+            Text(m.cycleTitle).foregroundStyle(mint)
+          }
+          Spacer()
+          Button("Thu gọn") { m.foldReminder() }
+        }
+      }.font(.system(size: 13, weight: .medium)).buttonStyle(.bordered).controlSize(.small)
+      GeometryReader { bar in
+        Capsule().fill(.white.opacity(0.18))
+          .overlay(alignment: .leading) {
+            Capsule().fill(accent).frame(width: bar.size.width * CGFloat(waiting ? 1 : m.progress))
+          }
+      }.frame(height: 3)
+    }
+    .lineLimit(1).minimumScaleFactor(0.78)
+    .padding(.horizontal, 18).frame(width: 366, height: 112)
+    .background(panelBase).foregroundStyle(.white)
+    .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(mint.opacity(0.38)))
+    .environment(\.colorScheme, .dark)
+  }
+
   var body: some View {
+    if m.prefs.reminderPlacement == .center {
+      fullScene
+    } else {
+      GeometryReader { bounds in
+        strip.scaleEffect(min(1, bounds.size.width / 366, bounds.size.height / 112), anchor: .topLeading)
+      }
+    }
+  }
+  private var fullScene: some View {
     GeometryReader { g in
       let w = g.size.width, h = g.size.height
       ZStack {
@@ -84,11 +140,12 @@ private struct RestScene: View {
   @Environment(\.colorSchemeContrast) private var contrast
   @Environment(\.accessibilityReduceTransparency) private var solid
 
+  private var midpoint: Bool { !welcome && m.phase == .midpoint }
   private var notice: Bool { !welcome && m.phase == .notice }
   private var waiting: Bool { !welcome && m.phase == .wait }
   private var accent: Color { notice ? gold : mint }
   private var plain: Bool { m.prefs.theme == 3 || contrast == .increased || solid }
-  private var displayClock: Bool { welcome || notice || (m.resting && m.showTime) }
+  private var displayClock: Bool { welcome || notice || midpoint || (m.resting && m.showTime) }
   private var step: Int? {
     guard !welcome && m.resting && m.kind == .short && m.testing == 0 else { return nil }
     if m.guidedShort { return m.left > 20 ? 1 : 2 }
@@ -96,13 +153,15 @@ private struct RestScene: View {
     return nil
   }
   private var caption: String {
-    if welcome { return "Chào bạn" }
+    if welcome { return "Phiên làm việc" }
+    if midpoint { return "Nghỉ giữa phiên · \(m.settings.midpoint) giây" }
     if waiting { return "Đã nghỉ xong" }
     if m.testing > 0 { return m.kind.title }
     return m.summary
   }
   private var title: (String, String) {
     if welcome { return ("\(m.settings.work) phút", "tập trung") }
+    if midpoint { return ("Nhìn", "ra xa") }
     if waiting { return ("Trở lại khi", "sẵn sàng") }
     if notice { return ("Sắp đến", "giờ nghỉ") }
     if m.phase == .eyes { return ("Nhắm mắt", "nhẹ nhàng") }
@@ -120,6 +179,10 @@ private struct RestScene: View {
       let duration = seconds % 60 == 0 ? "\(seconds / 60) phút" : "\(seconds) giây"
       let middle = m.settings.midpoint > 0 ? "Nghỉ \(m.settings.midpoint) giây giữa phiên.\n" : ""
       return middle + "Nghỉ \(duration) cuối phiên."
+    }
+    if midpoint {
+      return m.previousDayMidpoint ? "Thả lỏng mắt trước khi sang phiên mới."
+        : "Chớp mắt nhẹ và thả lỏng vai.\nHết giờ, bạn sẽ tiếp tục nửa sau của phiên."
     }
     if waiting { return "Phiên tiếp theo kéo dài \(m.settings.work) phút." }
     if notice { return "Hoàn tất việc đang làm trước khi nghỉ." }
@@ -201,10 +264,10 @@ private struct RestScene: View {
       }
       .foregroundStyle(mint).accessibilityLabel("Nghỉ Mắt")
       Spacer(minLength: 8)
-      Text(m.cycleTitle)
+      Text(midpoint && m.previousDayMidpoint ? "Phiên mới sắp bắt đầu" : m.cycleTitle)
         .font(.system(size: 15, weight: .medium)).monospacedDigit()
         .lineLimit(1).minimumScaleFactor(0.8)
-      if !welcome && (m.resting || waiting) {
+      if !welcome && (midpoint || m.resting || waiting) {
         Button { m.foldReminder() } label: { Image(systemName: "minus") }
           .buttonStyle(RestPill(iconOnly: true))
           .keyboardShortcut(.cancelAction)
@@ -251,6 +314,12 @@ private struct RestScene: View {
             .buttonStyle(RestPill(fill: gold)).keyboardShortcut(.defaultAction)
           Button("Hoãn 5 phút") { m.snooze() }
             .buttonStyle(RestPill()).keyboardShortcut(.cancelAction).disabled(m.testing > 0)
+        } else if midpoint {
+          Button("Bỏ qua") { m.resumeMidpoint(completed: false) }
+            .buttonStyle(RestPill())
+          if !compact {
+            Text("Hết giờ, đồng hồ tự chạy tiếp.").font(.system(size: 14)).foregroundStyle(.white.opacity(0.82))
+          }
         } else if waiting {
           Button { m.startNext() } label: {
             HStack(spacing: 12) {
