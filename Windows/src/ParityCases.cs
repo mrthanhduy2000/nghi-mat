@@ -50,7 +50,7 @@ partial class Tests
             check(label + " · chỉ đặt lại một lần", 1, resets);
             if (path == "khởi động lại") Restart(90);
             else { e.Event("on"); e.Event("unlock"); e.Tick(); }
-            Advance(5);
+            Advance(3);
             check(label + " · sau", ("1/6",3,600,false), (e.SessionLabel,e.Phase,e.Seconds,e.Panel));
             Advance(3); e.Event("lock");
             check(label + " · khóa mới sau khi mở", 2,
@@ -92,7 +92,7 @@ partial class Tests
         e.Flush(); e = new(e.Db, e.Now + 1000, e.Utc + 1000, (true,false));
         check("P khởi động lại khi vẫn khóa chỉ đặt lại một lần", 1,
               e.Db.Read<List<Signal>>("detection-log.json")!.Count(s => s.name == "reset"));
-        e.Event("unlock"); e.Tick(); Advance(5);
+        e.Event("unlock"); e.Tick(); Advance(3);
         check("P bỏ hẳn cửa sổ cũ sau lần mở khóa", ("1/6",false,600), (e.SessionLabel,e.Panel,e.Seconds));
         e = Fresh(); e.Restart(); Advance(1267); e.PauseFor(15);
         e.Event("lock"); Advance(905);
@@ -363,7 +363,7 @@ partial class Tests
                 (e.SessionLabel,e.Seconds,e.UpcomingMidpoint));
         }
         e = new(Db(),0,midnight - 10000); e.Restart(); Advance(8); e.Test(false); Advance(3);
-        e.Event("lock"); e.Event("unlock"); e.Tick(); Advance(5);
+        e.Event("lock"); e.Event("unlock"); e.Tick(); Advance(3);
         check("N kết thúc thử khi đã sang ngày", ("1/6",600,true), (e.SessionLabel,e.Seconds,e.UpcomingMidpoint));
 
         foreach (string blocked in new[]{"history.json","daily-counts.json"})

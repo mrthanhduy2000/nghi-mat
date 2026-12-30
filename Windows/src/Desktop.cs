@@ -9,6 +9,7 @@ class Desktop : IDisposable
     readonly F.NotifyIcon tray = new();
     readonly F.ContextMenuStrip menu = new();
     RestView? rest;
+    ReminderStrip? strip;
     Glance? glance;
     Welcome? wake;
     sealed class CounterBadge : Sheet
@@ -56,6 +57,7 @@ class Desktop : IDisposable
             {
                 e.HideWake = true;
                 wake?.Hide();
+                strip?.Hide();
             }
             prefs.Open(e.Settings, e.Options, page);
         }
@@ -156,7 +158,7 @@ class Desktop : IDisposable
         manual = Item("Bắt đầu phiên mới thủ công", () => e.Mode(false));
         Sep();
         label = Item("Hiện nhãn đếm giờ", () => { e.Label = !e.Label; e.Db.Save("label.txt", e.Label ? "on" : "off"); });
-        hint = Item("Báo trước 5 giây khi mở máy", e.Wake);
+        hint = Item("Báo thời lượng phiên trong 3 giây khi mở máy", e.Wake);
         resetOnLock = Item("Về phiên đầu khi khóa màn hình", e.ToggleResetOnLock);
         Item("Kiểm tra nhận diện…", () => Open("Kiem-tra-nhan-dien.txt", Diagnostics()));
         Sep();
@@ -253,7 +255,7 @@ class Desktop : IDisposable
             return;
         if (signal == "layout")
         {
-            foreach (var win in new Sheet?[] { badge, rest, wake, prefs, glance, activity })
+            foreach (var win in new Sheet?[] { badge, rest, wake, strip, prefs, glance, activity })
                 if (win?.IsVisible == true)
                     win.Position(true);
             return;
@@ -318,7 +320,20 @@ class Desktop : IDisposable
             if (prefs.ShowingSensors)
                 prefs.UpdateSensors(e, Program.StartupEnabled, power.Registered);
         }
-        if (e.Panel && !e.Folded)
+        bool greeting = e.Ready && !e.Paused && e.Phase == -3 && !e.Editing && !e.HideWake;
+        bool small = e.Options.Placement != ReminderPlacement.Center;
+        if (small && (greeting || e.Panel && !e.Folded))
+        {
+            if (strip == null)
+            {
+                strip = new(e, Run);
+                strip.RetireOnHide(() => strip = null);
+            }
+            strip.Paint();
+            strip.Present();
+        }
+        else strip?.Hide();
+        if (!small && e.Panel && !e.Folded)
         {
             if (rest == null)
             {
@@ -330,7 +345,7 @@ class Desktop : IDisposable
         }
         else
             rest?.Hide();
-        if (e.Ready && !e.Paused && e.Phase == -3 && !e.Editing && !e.HideWake)
+        if (!small && greeting)
         {
             if (wake == null)
             {
@@ -361,7 +376,7 @@ class Desktop : IDisposable
             else
                 glance.Hide();
         }
-        if (e.Label && e.Ready)
+        if (e.Label && e.Ready && strip == null)
         {
             if (badge == null)
             {
@@ -417,7 +432,7 @@ class Desktop : IDisposable
         return e.Diagnostics()
             + $"\r\nNghỉ Mắt 6.2.0 · {e.Options.Theme} · Ẩn số khi nghỉ: {e.Options.Quiet} · Nhắc chớp mắt: {e.Options.Blink}"
             + $"\r\nChuông: {e.Options.Sound} · {Chime.Title(e.Options.Tone)} {e.Options.Level}% · Độ sáng: {Backlight.Percent?.ToString() ?? "?"}% · Tự chạy: {Program.StartupEnabled}\r\n{e.LastLidSignal} · Đăng ký cảm biến: {power.Registered} · Chờ màn hình: {e.AwaitDisplay}"
-            + $"\r\nCửa sổ nghỉ: {rest?.IsVisible == true} · {rest?.ActualWidth ?? 0:0} × {rest?.ActualHeight ?? 0:0} DIP"
+            + $"\r\nCửa sổ nghỉ: {rest?.IsVisible == true || strip?.IsVisible == true} · {rest?.ActualWidth ?? 0:0} × {rest?.ActualHeight ?? 0:0} DIP"
             + $"\r\nBộ nhớ tiến trình · Working set {process.WorkingSet64 / mib:F1} MiB · Private bytes {process.PrivateMemorySize64 / mib:F1} MiB";
     }
     public string Command(string cmd)

@@ -181,7 +181,8 @@ partial class Engine
             if (Ready && !Paused) Work();
             return;
         }
-        long ms = s.ms;
+        // Older builds saved up to five seconds for a welcome.
+        long ms = s.phase == -3 ? Math.Min(s.ms, WelcomeSeconds * 1000) : s.ms;
         int phase = s.phase;
         if (!Paused && phase is 0 or 1 or 5)
         {

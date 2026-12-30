@@ -16,6 +16,8 @@ partial class Preferences : Sheet
     public bool ShowingSensors => page == 4;
     readonly Func<Comfort, bool>? change;
     Comfort opt = new();
+    readonly Button[] placements = new Button[5];
+    static readonly string[] placementNames = ["Giữa", "Trên phải", "Trên trái", "Dưới trái", "Dưới phải"];
     Button quiet = null!, blink = null!;
     TextBlock feedback = null!, description = null!, linkError = null!;
     int page, midpoint;
@@ -213,13 +215,22 @@ partial class Preferences : Sheet
         }
         description = Paragraph("", 34, 293, 587, 60, 16, Muted);
         Box(34, 354, 581, 1, 0, "32494A");
-        Text("Ẩn đếm ngược khi nghỉ", 34, 375, 450, 32, 18, Ink, true);
-        Paragraph("Giữ hình tĩnh để bạn dễ rời mắt. Bạn vẫn có thể\nxem thời gian bằng nút Hiện đồng hồ.", 34, 410, 454, 60, 16, Muted);
-        quiet = ButtonAt("", 505, 393, 106, 44, () => Apply(opt with { Quiet = !opt.Quiet }, true));
-        Box(34, 474, 581, 1, 0, "32494A");
-        Text("Nhắc chớp mắt", 34, 489, 450, 32, 18, Ink, true);
-        Paragraph("Khi tắt nghỉ giữa phiên, nhãn nhắc một lần ở giữa\nphiên từ 5 phút trở lên. Ẩn nhãn để tắt lời nhắc.", 34, 524, 454, 62, 16, Muted);
-        blink = ButtonAt("", 505, 506, 106, 44, () => Apply(opt with { Blink = !opt.Blink }, true));
+        Text("Thông báo nghỉ và mở máy", 34, 362, 580, 32, 18, Ink, true);
+        Text("Cửa sổ lớn ở giữa hoặc thanh nhỏ tại một trong bốn góc.", 34, 394, 580, 25, 15, Muted);
+        for (int i = 0; i < placements.Length; i++)
+        {
+            var place = (ReminderPlacement)i;
+            var b = placements[i] = ButtonAt("", 34 + 117*i, 428, 112, 40,
+                () => Apply(opt with { Placement = place }, true));
+            b.FontSize = 14;
+            AccessibleName(b, i == 0 ? "Lớn ở giữa" : "Thanh nhỏ · " + placementNames[i]);
+        }
+        Text("Ẩn đếm ngược khi nghỉ", 34, 478, 450, 42, 17, Ink, true);
+        quiet = ButtonAt("", 505, 478, 106, 42, () => Apply(opt with { Quiet = !opt.Quiet }, true));
+        quiet.ToolTip = "Bạn có thể hiện đồng hồ trong từng lượt nghỉ.";
+        Text("Nhắc chớp mắt", 34, 530, 450, 42, 17, Ink, true);
+        blink = ButtonAt("", 505, 530, 106, 42, () => Apply(opt with { Blink = !opt.Blink }, true));
+        blink.ToolTip = "Khi tắt nghỉ giữa phiên, nhãn nhắc một lần ở giữa phiên từ 5 phút trở lên.";
         feedback = Text("", 34, 586, 583, 26, 15, Mint);
     }
     internal void SyncTime(Comfort value) => sidebar.Apply(value, DateTime.Now);
@@ -249,6 +260,12 @@ partial class Preferences : Sheet
             Light.Night => "Hồ dưới ánh trăng, tông xanh đêm dịu và ít vùng sáng.",
             _ => "Nền đơn sắc, không có tranh phong cảnh."
         };
+        for (int i = 0; i < placements.Length; i++)
+        {
+            bool chosen = (int)next.Placement == i;
+            placements[i].Content = (chosen ? "✓  " : "") + placementNames[i];
+            System.Windows.Automation.AutomationProperties.SetItemStatus(placements[i], chosen ? "Đang chọn" : "");
+        }
         quiet.Content = next.Quiet ? "✓   Bật" : "Tắt";
         blink.Content = next.Blink ? "✓   Bật" : "Tắt";
         AccessibleName(quiet, "Ẩn đếm ngược khi nghỉ · " + quiet.Content);

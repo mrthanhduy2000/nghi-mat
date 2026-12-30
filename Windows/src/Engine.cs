@@ -10,10 +10,26 @@ static class Landscape
         3 * Math.Max((width + 2) / 3, (height + 1) / 2);
     internal static (bool day, bool night) Layers(double night) => (night >= 0 && night < 1, night > 0);
 }
-record Comfort(Light Theme = Light.Auto, bool Quiet = true, bool Blink = true,
-    bool Sound = true, bool StartTone = false, Melody Tone = Melody.Mist, int Level = 60, bool Adaptive = true)
+enum ReminderPlacement { Center, TopRight, TopLeft, BottomLeft, BottomRight }
+
+static class ReminderLayout
 {
-    public bool Valid() => Enum.IsDefined(Theme) && Enum.IsDefined(Tone) && Level is >= 10 and <= 100;
+    public static (int x, int y) Origin(ReminderPlacement place, int left, int top,
+        int width, int height, int w, int h, int margin)
+    {
+        int dx = Math.Max(0, width - w), dy = Math.Max(0, height - h);
+        if (place == ReminderPlacement.Center) return (left + dx / 2, top + dy / 2);
+        int x = Math.Min(dx / 2, margin), y = Math.Min(dy / 2, margin);
+        return (left + (place is ReminderPlacement.TopLeft or ReminderPlacement.BottomLeft ? x : dx - x),
+                top + (place is ReminderPlacement.BottomLeft or ReminderPlacement.BottomRight ? dy - y : y));
+    }
+}
+
+record Comfort(Light Theme = Light.Auto, bool Quiet = true, bool Blink = true,
+    bool Sound = true, bool StartTone = false, Melody Tone = Melody.Mist, int Level = 60, bool Adaptive = true,
+    ReminderPlacement Placement = ReminderPlacement.Center)
+{
+    public bool Valid() => Enum.IsDefined(Placement) && Enum.IsDefined(Theme) && Enum.IsDefined(Tone) && Level is >= 10 and <= 100;
     public double Blend(double hours, int? screen)
     {
         double time = NightAt(hours);
@@ -37,6 +53,7 @@ enum RestKind
 record Rhythm(string date, int minutes);
 partial class Engine
 {
+    public const int WelcomeSeconds = 3;
     public readonly Store Db;
     public readonly Journal J;
     public Comfort Options { get; private set; } = new();
@@ -218,8 +235,11 @@ partial class Engine
     }
     void LoadTimer(Store db)
     {
-        if (db.Read<Comfort>("comfort.json") is { } opt && opt.Valid())
-            Options = opt;
+        if (db.Read<Comfort>("comfort.json") is { } opt)
+        {
+            if (!Enum.IsDefined(opt.Placement)) opt = opt with { Placement = ReminderPlacement.Center };
+            if (opt.Valid()) Options = opt;
+        }
         ResetOnLock = db.Text("dark-lock.txt") != "off";
         var progress = db.Read<Rhythm>(RhythmFile);
         rhythmDate = Today;
@@ -278,7 +298,7 @@ partial class Engine
         Message = p switch
         {
             5 => "Nghỉ giữa phiên.",
-            -3 => $"Phiên {Settings.work} phút sẽ tự bắt đầu sau 5 giây.",
+            -3 => $"Phiên {Settings.work} phút sẽ tự bắt đầu sau {WelcomeSeconds} giây.",
             -2 => "Chờ màn hình sáng.",
             -1 => "Đến giờ nghỉ mắt.",
             0 => BreakName + " · " + LengthText,
@@ -693,8 +713,8 @@ partial class Engine
             case -2:
                 if (Hint && !Skip && !Editing)
                 {
-                    Set(-3, 5000);
-                    Trace("wake-notice", "Báo một lần, 5 giây");
+                    Set(-3, WelcomeSeconds * 1000);
+                    Trace("wake-notice", $"Báo một lần, {WelcomeSeconds} giây");
                 }
                 else
                     Work();

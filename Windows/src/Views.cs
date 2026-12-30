@@ -76,7 +76,8 @@ class Sheet : Window
             Dispatcher.InvokeAsync(() => { if (!Program.Quitting) Close(); });
         };
     }
-    public void Position(bool keep = false) => Placement.Place(this, w, h, passive, badge, keep, flyout);
+    protected ReminderPlacement anchor;
+    public void Position(bool keep = false) => Placement.Place(this, w, h, passive, badge, keep, flyout, anchor);
     public void Present(bool front = false)
     {
         if (!IsVisible)
@@ -84,7 +85,7 @@ class Sheet : Window
             Position();
             Show();
             Position();
-            if (!passive)
+            if (ShowActivated)
                 Activate();
         }
         else if (front)
@@ -475,6 +476,84 @@ class RestView : Sheet
         fold.Visibility = ShowIf(e.CanFold);
         reveal.Visibility = ShowIf(active);
         reveal.Content = clock ? "Ẩn đồng hồ" : "Hiện đồng hồ";
+    }
+}
+// Small, non-activating alternative: no landscape bitmap or separate timer.
+sealed class ReminderStrip : Sheet
+{
+    readonly TextBlock label, heading, clock;
+    readonly Button primary, secondary;
+    readonly Border fill;
+    readonly Engine engine;
+    bool reveal;
+    int phase = int.MinValue;
+    public ReminderStrip(Engine e, Action<Action> run) : base(370, 118)
+    {
+        engine = e;
+        ShowActivated = false;
+        Title = "Nghỉ Mắt · Thông báo";
+        label = Text("", 18, 8, 258, 26, 14, Mint, true);
+        clock = Text("", 278, 8, 87, 26, 17, Ink, true);
+        heading = Text("", 18, 32, 343, 34, 21, Ink, false, "Georgia");
+        primary = ButtonAt("", 18, 71, 147, 32, () =>
+        {
+            if (e.Phase == -1) run(e.Begin);
+            else if (e.Phase == 4) run(e.Enter);
+            else { reveal = !reveal; Paint(); }
+        }, true);
+        secondary = ButtonAt("", 225, 71, 127, 32, () =>
+        {
+            if (e.Phase == -1) run(e.Later);
+            else run(e.Fold);
+        });
+        Box(18, 109, 334, 3, 1, "436362");
+        fill = Box(18, 109, 1, 3, 1, "B6E7D4");
+        PreviewKeyDown += (_, args) =>
+        {
+            if (args.Key == Key.Escape && !args.IsRepeat && e.CanFold)
+            {
+                args.Handled = true;
+                run(e.Fold);
+            }
+        };
+    }
+    public void Paint()
+    {
+        var e = engine;
+        if (anchor != e.Options.Placement)
+        {
+            anchor = e.Options.Placement;
+            if (IsVisible) Position(true);
+        }
+        int p = e.Phase;
+        if (phase != p && p != 1) reveal = false;
+        phase = p;
+        bool greeting = p == -3, notice = p == -1, waiting = p == 4;
+        bool timed = greeting || notice || (!waiting && (!e.Options.Quiet ^ reveal));
+        clock.Text = timed ? e.Time : "";
+        label.Text = greeting ? $"Phiên {e.SessionLabel}  ·  Sắp bắt đầu"
+            : waiting ? $"Tiếp theo  ·  Phiên {e.SessionLabel}" : $"{e.BreakName}  ·  {e.LengthText}";
+        heading.Text = p switch
+        {
+            -3 => $"Làm việc {e.Settings.work} phút",
+            -1 => "Sắp đến giờ nghỉ",
+            4 => "Đã nghỉ xong",
+            1 => "Nhắm mắt nhẹ nhàng",
+            5 => "Nhìn xa, chớp mắt nhẹ",
+            _ when e.GuidedBlink => "Chớp mắt nhẹ",
+            _ => e.Kind switch { RestKind.Medium => "Đứng dậy, đi vài bước",
+                RestKind.Long => "Rời màn hình", RestKind.Lunch => "Nghỉ trưa", _ => "Nhìn ra xa" }
+        };
+        primary.Visibility = secondary.Visibility = ShowIf(!greeting);
+        primary.Content = notice ? "Nghỉ ngay" : waiting ? "Bắt đầu phiên" : timed ? "Ẩn đồng hồ" : "Hiện đồng hồ";
+        secondary.Content = notice ? "Hoãn 5 phút" : "Thu gọn";
+        secondary.IsEnabled = !notice || !e.Testing;
+        fill.Background = label.Foreground = notice ? Sand : p == 5 ? Sky : Mint;
+        double progress = greeting || notice
+            ? 1 - Math.Clamp((e.Deadline - e.Now) / (1000d * (greeting ? Engine.WelcomeSeconds : e.Cycle.notice)), 0, 1)
+            : e.Progress;
+        fill.Width = 334 * progress;
+        IsHitTestVisible = !greeting;
     }
 }
 class Welcome : Sheet

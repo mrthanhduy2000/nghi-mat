@@ -55,18 +55,38 @@ partial class Tests
         try
         {
             e.Tick();
-            Phase("A mở máy", -3, 5);
-            Go(5);
-            Phase("A t5", 3, 1200);
+            Phase("A mở máy", -3, 3);
+            Check("Thông báo mặc định ở giữa", ReminderPlacement.Center, e.Options.Placement);
+            foreach (var place in Enum.GetValues<ReminderPlacement>())
+            {
+                var prefsEngine = Fresh();
+                prefsEngine.SetOptions(prefsEngine.Options with { Placement = place });
+                var copy = new Engine(prefsEngine.Db, 0, wall);
+                Check($"Nhớ vị trí {place}", place, copy.Options.Placement);
+                var origin = ReminderLayout.Origin(place, -1400, 50, 1400, 900, 380, 120, 8);
+                var expected = place switch
+                {
+                    ReminderPlacement.TopLeft => (-1392, 58),
+                    ReminderPlacement.TopRight => (-388, 58),
+                    ReminderPlacement.BottomLeft => (-1392, 822),
+                    ReminderPlacement.BottomRight => (-388, 822),
+                    _ => (-890, 440)
+                };
+                Check($"Vị trí {place} trên màn hình phụ", expected, origin);
+            }
+            Jump(2999);
+            Phase("A chưa tính giờ làm", -3, 1);
+            Jump(1);
+            Phase("A t3", 3, 1200);
             Check("R không có nghỉ giữa phiên", "Đang làm việc", e.ClockHeading);
             Go(1200);
-            Phase("A t1205", -1, 3);
+            Phase("A t1203", -1, 3);
             Go(3);
-            Phase("A t1208", 0, 20);
+            Phase("A t1206", 0, 20);
             Go(20);
-            Phase("A t1228", 1, 20);
+            Phase("A t1226", 1, 20);
             Go(20);
-            Phase("A t1248", 3, 1200);
+            Phase("A t1246", 3, 1200);
             Total("A vòng 1", 1200000, 1, 1);
             Go(1243);
             Total("A vòng 2", 2400000, 2, 2);
@@ -132,7 +152,7 @@ partial class Tests
                 e.Tick();
                 if (p == -3)
                     return;
-                Go(5);
+                Go(3);
                 if (p == 3)
                 {
                     Go(8);
@@ -234,7 +254,7 @@ partial class Tests
             Phase("E thức còn khóa", -2, 0);
             e.Event("unlock");
             Go(1);
-            Phase("E bỏ chờ", -3, 5);
+            Phase("E bỏ chờ", -3, 3);
             At(3);
             e.Event("close");
             Go(30);
@@ -243,7 +263,7 @@ partial class Tests
             Jump(199);
             Phase("E dội", -2, 0);
             Jump(1);
-            Phase("E mở", -3, 5);
+            Phase("E mở", -3, 3);
             At(3);
             e.Event("close");
             e.Event("open");
@@ -255,11 +275,11 @@ partial class Tests
             Jump(1);
             Phase("E thiếu màn tích hợp", -2, 0);
             Jump(1, true);
-            Phase("E fallback", -3, 5);
+            Phase("E fallback", -3, 3);
             At(3);
             Jump(26000);
             Total("E gap 26s", 8000, 0, 1);
-            Phase("E gap báo lại", -3, 5);
+            Phase("E gap báo lại", -3, 3);
             At(3);
             e.Event("off");
             e.Save(Dur.Standard);
@@ -359,7 +379,7 @@ partial class Tests
             Total("D hoãn từ menu tổng", 308000, 0, 0);
             At(3);
             Jump(-1);
-            Phase("E gap âm", -3, 5);
+            Phase("E gap âm", -3, 3);
             At(3);
             e.Event("close");
             e.Event("on");
@@ -370,7 +390,7 @@ partial class Tests
             e.Event("sleep");
             e.Event("resume");
             e.Event("resume");
-            Go(5);
+            Go(3);
             Phase("E resume lặp", -3, 1);
             At(3);
             e.Event("lock");
@@ -450,7 +470,7 @@ partial class Tests
             e = Standard();
             e.Tick();
             Check("H bình thường", new Dur(20, 30, 0, 60, 5, 120, 15, 10), e.Settings);
-            Go(5);
+            Go(3);
             for (int n = 1; n <= 6; n++)
             {
                 Go(1200);
@@ -537,6 +557,18 @@ partial class Tests
 #if !PORTABLE
             wake.Paint(e);
             wake.Shot(Path.Combine(dir, "Welcome.png"));
+            var demo = Fresh();
+            demo.SetOptions(new(Placement: ReminderPlacement.TopRight));
+            demo.Tick();
+            var strip = new ReminderStrip(demo, action => action());
+            strip.Paint();
+            strip.Shot(Path.Combine(dir, "CornerWelcome.png"));
+            demo.Restart();
+            demo.Rest();
+            demo.Begin();
+            strip.Paint();
+            strip.Shot(Path.Combine(dir, "CornerBreak.png"));
+            Check("Thanh nhỏ không tự kích hoạt", false, strip.ShowActivated);
             edit.LoadValues(Dur.Standard);
             edit.Shot(Path.Combine(dir, "Settings.png"));
             edit.fields[0].Text = "121";
@@ -725,10 +757,10 @@ partial class Tests
             Check("J vẫn khóa", false, e.Ready);
             e.Event("unlock");
             Jump(1);
-            Phase("J xác nhận mở sau mở khóa", -3, 5);
+            Phase("J xác nhận mở sau mở khóa", -3, 3);
             e.Event("resume-user");
             Go(1);
-            Phase("J không nhắc lặp khi resume-user", -3, 4);
+            Phase("J không nhắc lặp khi resume-user", -3, 2);
             e = Standard();
             e.Restart();
             Go(82);
@@ -740,7 +772,7 @@ partial class Tests
             Jump(11999, true);
             Phase("J không coi sáng là mở nắp", -2, 0);
             Jump(1, true);
-            Phase("J màn tích hợp sau 12 giây", -3, 5);
+            Phase("J màn tích hợp sau 12 giây", -3, 3);
             e = Standard();
             e.Restart();
             Go(9);
@@ -753,7 +785,7 @@ partial class Tests
             Phase("J tín hiệu đóng mới chặn dự phòng", -2, 0);
             e.Event("open");
             Jump(200);
-            Phase("J một sự kiện mở ổn định", -3, 5);
+            Phase("J một sự kiện mở ổn định", -3, 3);
             e = Standard();
             e.Restart();
             Go(9);
@@ -762,7 +794,7 @@ partial class Tests
             Phase("J thiếu sự kiện sleep", -2, 0);
             e.Event("resume-user");
             Go(1);
-            Phase("J xác nhận thức thật", -3, 5);
+            Phase("J xác nhận thức thật", -3, 3);
             e = Standard();
             e.Db.Save("upgrade-session.json", new
             {

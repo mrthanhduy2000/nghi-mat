@@ -137,7 +137,8 @@ static class Placement
     [DllImport("user32", EntryPoint = "GetWindowLongPtrW")] static extern nint GetStyle(nint h, int index);
     [DllImport("user32", EntryPoint = "SetWindowLongPtrW")] static extern nint Style(nint h, int index, nint val);
     public static double Scale(double w, double h, double width = 920, double height = 600) => Math.Clamp(Math.Min((w - 32) / width, (h - 32) / height), .1, 1);
-    public static void Place(System.Windows.Window window, int width, int height, bool passive, bool badge = false, bool keep = false, bool flyout = false)
+    public static void Place(System.Windows.Window window, int width, int height, bool passive, bool badge = false, bool keep = false, bool flyout = false,
+        ReminderPlacement place = ReminderPlacement.Center)
     {
         var hwnd = new WindowInteropHelper(window).EnsureHandle();
         if (passive)
@@ -149,7 +150,7 @@ static class Placement
         double k = Scale(r.Width / dpi, r.Height / dpi, width, height) * dpi;
         int pad = badge ? 0 : 10;
         int w = (int)Math.Round((width + pad * 2) * k), h = (int)Math.Round((height + pad * 2) * k);
-        int x = r.Left + (r.Width - w) / 2, y = r.Top + (r.Height - h) / 2;
+        var (x, y) = ReminderLayout.Origin(place, r.Left, r.Top, r.Width, r.Height, w, h, (int)Math.Round(8 * dpi));
         if (badge)
         {
             x = r.Right - w - 6;
