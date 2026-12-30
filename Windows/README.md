@@ -6,7 +6,7 @@ Mở [hướng dẫn nhanh](Huong-dan.html) bằng trình duyệt. Hướng dẫ
 
 ## Vị trí thông báo
 
-Vào **Hiển thị → Thông báo nghỉ và mở máy**. Mặc định cửa sổ lớn xuất hiện ở **Giữa**. Bốn lựa chọn còn lại hiển thị thanh nhỏ ở góc **Trên phải**, **Trên trái**, **Dưới trái** hoặc **Dưới phải**. Ứng dụng lưu lựa chọn ngay, không đổi lịch và tiến độ. Chọn **Thu gọn** để ẩn lời nhắc trong lúc đồng hồ vẫn chạy.
+Vào **Hiển thị → Thông báo nghỉ và mở máy**. Mặc định cửa sổ lớn xuất hiện ở **Lớn ở giữa**. Bốn lựa chọn còn lại hiển thị thanh nhỏ ở góc **Trên phải**, **Trên trái**, **Dưới trái** hoặc **Dưới phải**. Ứng dụng lưu lựa chọn ngay, không đổi lịch và tiến độ. Chọn **Thu gọn** để ẩn lời nhắc trong lúc đồng hồ vẫn chạy.
 
 Lời chào khi mở máy hiện số phút làm việc trong **3 giây** trước khi bắt đầu phiên. Có thể tắt mục này từ menu chuột phải của biểu tượng con mắt. Ứng dụng giữ nguyên trạng thái nếu bạn đã tạm dừng.
 

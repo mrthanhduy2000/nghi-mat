@@ -325,7 +325,7 @@ func checks(_ db: Files) {
   for i in tabs.indices {
     try snapshot(
       "Settings-\(i+1)", SettingsView(m: m, page: i) {}, Layout.settingsWidth,
-      i == 2 ? 920 : Layout.settingsHeight - 32, scheme: i == 1 || i == 4 ? .light : .dark)
+      i == 2 ? 920 : i == 1 ? 970 : Layout.settingsHeight - 32, scheme: i == 1 || i == 4 ? .light : .dark)
   }
   try snapshot("Settings-Narrow", SettingsView(m:m, page:0) {}, 685,655,scheme:.light)
   m.rhythm.minutes = 40
@@ -448,7 +448,7 @@ func checks(_ db: Files) {
   for i in tabs.indices {
     try render(
       "Settings-\(i+1)", SettingsView(m: m, page: i) {}, Layout.settingsWidth,
-      Layout.settingsHeight - 32)
+      i == 1 ? 970 : Layout.settingsHeight - 32)
   }
   m.set(.welcome, Model.welcomeDuration)
   try render("Welcome", Welcome(m: m), 956, 460)
@@ -605,7 +605,13 @@ func checks(_ db: Files) {
   c.render()
   verify(
     centered(c.welcome) && c.welcome.ignoresMouseEvents, "Báo mở máy ở giữa \(c.welcome.frame)")
-  m.step(m.last + 3)
+  m.step(m.last + 1)
+  m.pref(\.reminderPlacement).wrappedValue = .bottomLeft
+  c.render()
+  verify(c.welcome.isVisible && !c.welcome.canBecomeKey && c.welcome.ignoresMouseEvents
+    && c.welcome.frame == Layout.midpoint(r, placement: .bottomLeft) && m.left == 2,
+    "Đổi vị trí giữa lời chào vẫn còn đúng hai giây và không giữ chuột")
+  m.step(m.last + 2)
   c.render()
   verify(!c.welcome.isVisible && m.normal && m.left == 1200, "Ẩn sau 3 giây và đếm mới")
 }

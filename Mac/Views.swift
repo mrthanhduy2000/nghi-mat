@@ -498,7 +498,7 @@ struct SettingsView: View {
                   .offset(x: center ? 0 : placement.left ? -12 : 12,
                           y: center ? 0 : placement.bottom ? 9 : -9)
               }.frame(width: 54, height: 36).accessibilityHidden(true)
-              Text(center ? "Giữa" : placement.label).lineLimit(1).minimumScaleFactor(0.75)
+              Text(center ? "Lớn ở giữa" : placement.label).lineLimit(1).minimumScaleFactor(0.75)
                 .font(.system(size: 12, weight: .medium))
             }.frame(maxWidth: .infinity).padding(.vertical, 11)
               .foregroundStyle(selected ? jade : Color.primary)

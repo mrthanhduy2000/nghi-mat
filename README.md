@@ -11,7 +11,7 @@
 
 ## Thông báo trong mã nguồn 1.3
 
-Trong **Cài đặt → Hiển thị**, chọn **Giữa** để dùng cửa sổ lớn theo mặc định. Chọn một trong bốn góc để dùng thanh nhỏ. Lựa chọn áp dụng cho nghỉ giữa phiên, báo trước và nghỉ cuối phiên. Khi mở máy, lời chào hiện thời lượng làm việc trong **3 giây** trước khi phiên mới bắt đầu. Nếu đã tạm dừng, đồng hồ vẫn chờ bạn.
+Trong **Cài đặt → Hiển thị**, chọn **Lớn ở giữa** để dùng cửa sổ lớn theo mặc định. Chọn một trong bốn góc để dùng thanh nhỏ. Lựa chọn áp dụng cho nghỉ giữa phiên, báo trước và nghỉ cuối phiên. Khi mở máy, lời chào hiện thời lượng làm việc trong **3 giây** trước khi phiên mới bắt đầu. Nếu đã tạm dừng, đồng hồ vẫn chờ bạn.
 
 Mã nguồn 1.3 mang mã cài đặt **6.3.0**. Các liên kết tải ổn định ở trên vẫn trỏ tới 1.2. Xem [kiểm thử và gói dùng thử](https://github.com/mrthanhduy2000/nghi-mat/actions/workflows/desktop.yml) trên GitHub Actions.
 

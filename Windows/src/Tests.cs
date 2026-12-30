@@ -74,6 +74,13 @@ partial class Tests
                 };
                 Check($"Vị trí {place} trên màn hình phụ", expected, origin);
             }
+            var oldStyle = Fresh().Db;
+            oldStyle.Save("comfort.json", new { Sound = false, Quiet = false, Theme = 2 });
+            var migratedStyle = new Engine(oldStyle, 0, wall).Options;
+            Check("Cấu hình cũ giữ màu và âm báo", (ReminderPlacement.Center, false, false, Light.Night),
+                (migratedStyle.Placement, migratedStyle.Sound, migratedStyle.Quiet, migratedStyle.Theme));
+            oldStyle.Save("comfort.json", migratedStyle with { Placement = (ReminderPlacement)123 });
+            Check("Vị trí lạ chỉ đặt lại vị trí", migratedStyle, new Engine(oldStyle, 0, wall).Options);
             Jump(2999);
             Phase("A chưa tính giờ làm", -3, 1);
             Jump(1);
@@ -563,6 +570,7 @@ partial class Tests
             var strip = new ReminderStrip(demo, action => action());
             strip.Paint();
             strip.Shot(Path.Combine(dir, "CornerWelcome.png"));
+            Check("Lời chào không chặn nhấp chuột", (true, false), (strip.IsGreeting, strip.IsHitTestVisible));
             demo.Restart();
             demo.Rest();
             demo.Begin();
@@ -570,6 +578,14 @@ partial class Tests
             strip.Paint();
             strip.Shot(Path.Combine(dir, "CornerBreak.png"));
             Check("Thanh nhỏ không tự kích hoạt", false, strip.ShowActivated);
+            var breakTime = demo.Deadline;
+            demo.SetOptions(demo.Options with { Placement = ReminderPlacement.BottomLeft });
+            strip.Paint();
+            Check("Đổi góc không đặt lại giờ nghỉ", breakTime, demo.Deadline);
+            var collapse = strip.Surface.Children.OfType<System.Windows.Controls.Button>()
+                .Single(b => b.Content?.ToString() == "Thu gọn");
+            collapse.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+            Check("Thu gọn giữ thời hạn", (true, breakTime), (demo.Folded, demo.Deadline));
             edit.LoadValues(Dur.Standard);
             edit.Shot(Path.Combine(dir, "Settings.png"));
             edit.fields[0].Text = "121";

@@ -17,7 +17,7 @@ partial class Preferences : Sheet
     readonly Func<Comfort, bool>? change;
     Comfort opt = new();
     readonly Button[] placements = new Button[5];
-    static readonly string[] placementNames = ["Giữa", "Trên phải", "Trên trái", "Dưới trái", "Dưới phải"];
+    static readonly string[] placementNames = ["Lớn ở giữa", "Trên phải", "Trên trái", "Dưới trái", "Dưới phải"];
     Button quiet = null!, blink = null!;
     TextBlock feedback = null!, description = null!, linkError = null!;
     int page, midpoint;

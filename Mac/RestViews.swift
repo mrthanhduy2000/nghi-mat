@@ -126,7 +126,7 @@ private struct RestScene: View {
     }
     if midpoint {
       return m.previousDayMidpoint ? "Thả lỏng mắt trước khi sang phiên mới."
-        : "Chớp mắt nhẹ và thả lỏng vai.\nHết giờ, bạn sẽ tiếp tục nửa sau của phiên."
+        : "Chớp mắt nhẹ, thả lỏng vai và nhìn về một điểm ở xa."
     }
     if waiting { return "Phiên tiếp theo kéo dài \(m.settings.work) phút." }
     if notice { return "Hoàn tất việc đang làm trước khi nghỉ." }
@@ -156,7 +156,7 @@ private struct RestScene: View {
         Text(welcome || waiting ? m.cycleTitle : caption)
           .font(.system(size: 13, weight: .semibold)).foregroundStyle(accent)
         Spacer()
-        if !waiting {
+        if !waiting && !welcome {
           Text(m.time).font(.system(size: 17, weight: .medium, design: .rounded)).monospacedDigit()
         }
       }
@@ -264,9 +264,23 @@ private struct RestScene: View {
       }
       .foregroundStyle(mint).accessibilityLabel("Nghỉ Mắt")
       Spacer(minLength: 8)
-      Text(midpoint && m.previousDayMidpoint ? "Phiên mới sắp bắt đầu" : m.cycleTitle)
-        .font(.system(size: 15, weight: .medium)).monospacedDigit()
-        .lineLimit(1).minimumScaleFactor(0.8)
+      VStack(alignment: .trailing, spacing: 6) {
+        Text(midpoint && m.previousDayMidpoint ? "Phiên mới sắp bắt đầu" : m.cycleTitle)
+          .font(.system(size: 15, weight: .medium)).monospacedDigit()
+          .lineLimit(1).minimumScaleFactor(0.8)
+        if let cycle = m.cycle, !m.previousDayMidpoint, (2...10).contains(cycle.count) {
+          HStack(spacing: 4) {
+            ForEach(1..<(cycle.count + 1), id: \.self) { i in
+              let part = i < cycle.number ? 1.0 : i == cycle.number ? m.slotFraction : 0.0
+              Capsule().fill(.white.opacity(0.24))
+                .overlay(alignment: .leading) {
+                  Capsule().fill(accent).frame(width: 14 * CGFloat(part))
+                }
+                .frame(width: 14, height: 4)
+            }
+          }.accessibilityHidden(true)
+        }
+      }
       if !welcome && (midpoint || m.resting || waiting) {
         Button { m.foldReminder() } label: { Image(systemName: "minus") }
           .buttonStyle(RestPill(iconOnly: true))
@@ -318,7 +332,9 @@ private struct RestScene: View {
           Button("Bỏ qua") { m.resumeMidpoint(completed: false) }
             .buttonStyle(RestPill())
           if !compact {
-            Text("Hết giờ, đồng hồ tự chạy tiếp.").font(.system(size: 14)).foregroundStyle(.white.opacity(0.82))
+            Text(m.previousDayMidpoint ? "Hết giờ, bắt đầu phiên mới."
+                 : "Sau khi nghỉ · Còn \(clock(m.settings.halfWork)) làm việc")
+              .font(.system(size: 14)).monospacedDigit().foregroundStyle(.white.opacity(0.82))
           }
         } else if waiting {
           Button { m.startNext() } label: {

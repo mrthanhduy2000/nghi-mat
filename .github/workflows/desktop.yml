@@ -23,7 +23,7 @@ jobs:
           swiftc Mac/ReminderLayout.swift Tests/ReminderLayoutTests.swift -o "$RUNNER_TEMP/check-layout"
           "$RUNNER_TEMP/check-layout"
   mac:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

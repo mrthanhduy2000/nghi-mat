@@ -16,7 +16,7 @@ Khi qua nửa đêm giữa lần nghỉ 20 giây, ứng dụng cho nghỉ hết 
 
 ## Chọn cách hiện lời nhắc
 
-Trong **Cài đặt → Hiển thị → Thông báo nghỉ ngơi**, chọn hình minh họa vị trí bạn muốn. **Giữa** là mặc định và dùng cửa sổ lớn cho cả mốc nghỉ 20 giây lẫn nghỉ cuối phiên. Chọn **Trên phải**, **Trên trái**, **Dưới trái** hoặc **Dưới phải** để dùng thanh nhỏ trên màn hình đang có con trỏ. Thay đổi được lưu ngay và không đặt lại đồng hồ.
+Trong **Cài đặt → Hiển thị → Thông báo nghỉ ngơi**, chọn hình minh họa vị trí bạn muốn. **Lớn ở giữa** là mặc định và dùng cửa sổ lớn cho cả mốc nghỉ 20 giây lẫn nghỉ cuối phiên. Chọn **Trên phải**, **Trên trái**, **Dưới trái** hoặc **Dưới phải** để dùng thanh nhỏ trên màn hình đang có con trỏ. Thay đổi được lưu ngay và không đặt lại đồng hồ.
 
 Khi mở máy, ứng dụng báo thời lượng phiên trong **3 giây** ở cùng vị trí. Ví dụ ở lịch Đang phục hồi, một phiên dài **20 phút** và có một lần nghỉ 20 giây sau 10 phút. Tắt **Báo thời lượng phiên trong 3 giây khi mở máy** nếu muốn làm việc ngay. Phiên đã tạm dừng vẫn chờ bạn bấm tiếp tục.
 

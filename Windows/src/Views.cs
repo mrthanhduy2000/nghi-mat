@@ -352,6 +352,7 @@ class RestView : Sheet
 {
     readonly TextBlock headline, category, hint, timer, caption, signal, position;
     readonly Border soundStrip;
+    readonly SessionRail sessionRail;
     readonly Border fill, track;
     readonly Button later, start, fold, begin, reveal;
     readonly Vista scene;
@@ -370,6 +371,7 @@ class RestView : Sheet
         Box(606, 35, 212, 42, 21, "E810282C", "516769");
         position = Text("", 612, 35, 200, 42, 16, Ink, true);
         position.HorizontalAlignment = HorizontalAlignment.Center;
+        sessionRail = Put(new SessionRail(), 626, 82, 172, 12);
         fold = IconButton("M3,12 H21", "Thu về khay hệ thống", 832, 36, () => collapse?.Invoke());
         category = Text("", 54, 138, 525, 34, 18, Mint, true);
         headline = Text("", 50, 174, 565, 82, 51, Ink, false, "Georgia");
@@ -450,7 +452,7 @@ class RestView : Sheet
         if (p == 5)
         {
             title = "Nhìn ra xa";
-            body = "Chớp mắt nhẹ, nhìn xa một lát.\nBạn sẽ tiếp tục nửa sau của phiên.";
+            body = "Chớp mắt nhẹ, thả lỏng vai và nhìn về một điểm ở xa.";
         }
         else if (e.GuidedBlink)
         {
@@ -458,12 +460,14 @@ class RestView : Sheet
             body = "Chớp mắt chậm trong 10 giây.\nSau đó, nhìn ra xa trong 20 giây.";
         }
         position.Text = copy.Context;
+        sessionRail.Visibility = ShowIf(!e.Testing && (p is 4 or 5 || e.SessionFraction > 0));
+        sessionRail.Paint(e);
         category.Text = waiting ? "✓   Đã hoàn thành" : e.BreakName + "   ·   " + e.LengthText +
             (e.RestStep.Length == 0 ? "" : "   ·   " + e.RestStep);
         headline.Text = waiting ? "Nghỉ xong rồi" : prompt ? "Sắp đến giờ nghỉ" : p == 1 ? "Nhắm mắt nhẹ" : title;
         hint.Text = waiting ? $"Bạn có thể nghỉ thêm. Phiên {e.Settings.work} phút\nsẽ bắt đầu khi bạn nhấn nút." : p == 1 ? "Thả lỏng mí mắt. Đừng nheo hay dụi mắt." : body;
         caption.Text = waiting ? "Nhấn Enter để tiếp tục" : prompt ? "Tự bắt đầu khi hết giờ    ·    Esc để hoãn" :
-           p == 5 ? "Tự tiếp tục nửa sau   ·   Esc để thu gọn" : e.Auto ? "Tự bắt đầu sau nghỉ   ·   Esc để thu gọn" : "Bắt đầu thủ công sau nghỉ   ·   Esc để thu gọn";
+           p == 5 ? "Sau khi nghỉ   ·   " + e.NextReminder : e.Auto ? "Tự bắt đầu sau nghỉ   ·   Esc để thu gọn" : "Bắt đầu thủ công sau nghỉ   ·   Esc để thu gọn";
         soundStrip.Visibility = signal.Visibility = ShowIf(!clock && active);
         signal.Text = e.Options.Sound ? $"♫    Chuông hết giờ  ·  {Chime.Title(e.Options.Tone)}" : "Đang tắt âm báo khi hết giờ";
         category.Foreground = fill.Background = prompt ? Sand : p == 5 ? Sky : Mint;
